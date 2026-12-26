@@ -56,7 +56,7 @@ export default function Expertise() {
       if (cancelled || destroy) return
       try {
         const d = await mountExpertiseGlobe(el, {
-          base: '/ref/wp-content/themes/gl/public/expertise-globe/',
+          base: asset(EX.globe.base),
           v: EX.globe.v,
           works: EX.globe.works,
         })

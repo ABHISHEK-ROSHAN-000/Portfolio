@@ -8,9 +8,8 @@ import {
   WebGLRenderer,
 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
-import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js'
 import { Z, gsap, ScrollTrigger } from './context.js'
-import { Artefakt, GLB_BASE, DRACO_BASE } from './Artefakt.js'
+import { Artefakt } from './Artefakt.js'
 import { Noise } from './Noise.js'
 import { MediaPlane } from './MediaPlane.js'
 import { PlanesManager } from './PlanesManager.js'
@@ -40,9 +39,6 @@ export class GL {
   createLoaders() {
     this.textureLoader = new TextureLoader()
     this.gltfLoader = new GLTFLoader()
-    this.dracoLoader = new DRACOLoader()
-    this.dracoLoader.setDecoderPath(DRACO_BASE)
-    this.gltfLoader.setDRACOLoader(this.dracoLoader)
   }
 
   createAsciiTexture() {
@@ -89,8 +85,8 @@ export class GL {
 
   async loadResources() {
     const [logo, logoLowPoly] = await Promise.all([
-      this.gltfLoader.loadAsync(GLB_BASE + 'artefakt.glb'),
-      this.gltfLoader.loadAsync(GLB_BASE + 'artefakt-low-poly.glb'),
+      this.gltfLoader.loadAsync('/portfolio/abhishek.glb'),
+      this.gltfLoader.loadAsync('/portfolio/abhishek-low-poly.glb'),
     ])
     this.sources = { logo, logoLowPoly }
     if (!Z.isMobile) {

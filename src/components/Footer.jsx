@@ -1,9 +1,8 @@
 import React, { useEffect } from 'react'
 import { HOME } from '../data/home.js'
-import { WORDMARK_PATH } from '../data/svg.js'
 import { Z } from '../lib/gl/context.js'
 import ShuffleChars from './ShuffleChars.jsx'
-import '../effects/artefakt-footer-logo.js'
+import '../effects/footer-logo.js'
 
 const F = HOME.footer
 
@@ -19,12 +18,12 @@ export default function Footer() {
   }
 
   return (
-    <footer className="footer relative flex items-end pb-margin max-xl:min-h-screen-mobile xl:h-screen">
+    <footer id="contact" className="footer relative flex items-end pb-margin max-xl:min-h-screen-mobile xl:h-screen">
       <c-ascii-logo className="fl" aria-hidden="true">
         <span className="fl-box">
           <canvas className="fl-cvs" />
           <svg className="fl-flat" viewBox="0 0 166 24" xmlns="http://www.w3.org/2000/svg">
-            <path fill="#fff" d={WORDMARK_PATH} />
+            <text x="0" y="21" fill="#fff" fontFamily="DrukWide, sans-serif" fontWeight="700" fontSize="24" textLength="166" lengthAdjust="spacingAndGlyphs" style={{ fontVariationSettings: "'wdth' 151, 'wght' 900" }}>ABHISHEK</text>
           </svg>
         </span>
       </c-ascii-logo>
@@ -58,17 +57,13 @@ export default function Footer() {
           <div className="max-md:w-full flex md:flex-col max-md:items-center max-md:gap-x-10 md:gap-y-5">
             <span className="w-6 h-6 bg-white" />
             <div className="flex md:flex-col max-md:flex-row-reverse max-md:justify-between items-start flex-1">
-              <a href={F.legals} className="link-highlight">
-                <ShuffleChars text="Legals" />
+              <a href={F.legals} target="_blank" rel="noopener" className="link-highlight">
+                <ShuffleChars text="GitHub" />
               </a>
               <div className="footer-credits">
-                <span>Website by</span>
+                <span>{F.credits[0]}</span>{' '}
                 <a href={F.credits[2]} target="_blank" rel="noopener" className="link-highlight">
                   <ShuffleChars text={F.credits[1]} />
-                </a>
-                <span>&amp;</span>
-                <a href={F.credits[5]} target="_blank" rel="noopener" className="link-highlight">
-                  <ShuffleChars text={F.credits[4]} />
                 </a>
               </div>
             </div>

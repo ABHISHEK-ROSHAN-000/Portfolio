@@ -55,7 +55,7 @@ export default function Identity() {
       if (destroy) return
       try {
         const d = mountIdentityRoom(el.querySelector('.t-stage'), {
-          base: '/ref/wp-content/themes/gl/public/identity/',
+          base: asset(ID.base),
           v: ID.v,
         })
         if (d) destroy = d
@@ -87,15 +87,15 @@ export default function Identity() {
   }, [])
 
   return (
-    <section className="identity my-80 md:my-100" ref={rootRef}>
+    <section id="identity" className="identity my-80 md:my-100" ref={rootRef}>
       <div className="mb-80 md:mb-100">
         <c-suptitle className="suptitle relative flex justify-between px-margin">
           <div data-from="end" data-square="true" className="shuffle suptitle-left flex gap-x-10 items-center">
             <span className="square w-6 h-6 bg-white -mt-2" />
-            <span>{splitToChars('Our identity')}</span>
+            <span>{splitToChars(ID.left)}</span>
           </div>
-          <div data-from="center" className="shuffle suptitle-middle md:absolute-center">{splitToChars('02')}</div>
-          <div data-from="start" data-square="true" className="shuffle suptitle-right max-md:hidden">{splitToChars('Camera or Code?')}</div>
+          <div data-from="center" className="shuffle suptitle-middle md:absolute-center">{splitToChars(ID.index)}</div>
+          <div data-from="start" data-square="true" className="shuffle suptitle-right max-md:hidden">{splitToChars(ID.right)}</div>
         </c-suptitle>
       </div>
       <div className="w-full px-margin">
@@ -103,21 +103,21 @@ export default function Identity() {
           <div className="line-w">
             <span className="line">
               <span>
-                <span className="lg:mr-70 xl:mr-117">A</span>
-                <span>hybrid</span>
+                <span className="lg:mr-70 xl:mr-117">{ID.titleLines[0][0]}</span>
+                <span>{ID.titleLines[0][1]}</span>
               </span>
-              <span>film</span>
+              <span>{ID.titleLines[1][0]}</span>
             </span>
           </div>
         </c-title>
         <div className="grid grid-cols-12 gap-x-gutter items-end">
           <c-title className="col-span-full md:col-span-9 lg:col-span-10 heading-s md:heading-m lg:heading-l xl:heading-xxl">
             <div className="line-w">
-              <span className="line">production</span>
+              <span className="line">{'developer'}</span>
             </div>
           </c-title>
           <c-shuffle className="identity-tag col-span-full md:col-span-3 lg:col-span-2 flex md:justify-end max-md:mt-10 md:mb-2 lg:mb-8">
-            <div>{splitToChars('Visual Engineering')}</div>
+            <div>{splitToChars(ID.tag)}</div>
           </c-shuffle>
         </div>
       </div>

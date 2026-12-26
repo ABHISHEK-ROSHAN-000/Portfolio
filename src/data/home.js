@@ -1,304 +1,167 @@
 export const HOME = {
-  "siteUrl": "https://artefakt.mov",
-  "header": {
-    "logo": "artefakt.mov",
-    "pages": [
-      "Works",
-      "About"
+  siteUrl: '',
+  header: {
+    logo: 'ABHISHEK',
+    pages: ['Work', 'About'],
+    socials: [
+      { label: 'GitHub', href: 'https://github.com/abhishek-roshan-000', external: true },
+      { label: 'abhishekroshan.dev@gmail.com', href: 'mailto:abhishekroshan.dev@gmail.com' },
     ],
-    "socials": [
-      {
-        "label": "Instagram",
-        "href": "https://instagram.com/artefakt.mov",
-        "external": true
-      },
-      {
-        "label": "info@artefakt.mov",
-        "href": "mailto:info@artefakt.mov"
-      }
-    ],
-    "studio": [
-      "Production studio",
-      "Frankfurt / Berlin"
-    ]
+    studio: ['Web Developer', 'India'],
   },
-  "hero": {
-    "title": [
-      "FILM PRODUCTION.",
-      "REIMAGINED."
-    ],
-    "content": "artefakt.mov is a hybrid production company fusing high-end commercial work with a drive to explore the unconventional."
+  hero: {
+    title: ['WEB DEVELOPMENT.', 'REIMAGINED.'],
+    content:
+      "I'm Abhishek, a web developer crafting fast, responsive websites for clients — clean code, thoughtful layouts, and pages that load in a snap on any device.",
   },
-  "works": {
-    "index": "01",
-    "label": "Selected works",
-    "total": "05",
-    "seeAll": "See all works",
-    "worksUrl": "https://artefakt.mov/works/",
-    "plane": {
-      "video": "https://artefakt.mov/wp-content/uploads/2026/06/P0073_EA_DC_12s_07_4x3.mp4",
-      "image": "https://artefakt.mov/wp-content/uploads/2026/06/Still-2026-06-12-133736_1.1.1.jpg"
+  works: {
+    index: '01',
+    label: 'Selected works',
+    total: '04',
+    seeAll: 'See all works',
+    worksUrl: 'https://abhishek-roshan-000.github.io/Portfolio/work.html',
+    plane: {
+      video: '/portfolio/videos/reviso.mp4',
+      image: '/portfolio/images/reviso/main.webp',
     },
-    "selectedWorks": [
+    selectedWorks: [
       {
-        "url": "https://artefakt.mov/work/future-stars/",
-        "label": "Future Stars",
-        "title": "Future Stars",
-        "type": "Commercial",
-        "client": "EA x FC BAYERN",
-        "date": "2026",
-        "video": "https://artefakt.mov/wp-content/uploads/2026/06/P0073_EA_DC_12s_07_4x3.mp4",
-        "image": "https://artefakt.mov/wp-content/uploads/2026/06/Still-2026-06-12-133736_1.1.1.jpg",
-        "src": "https://artefakt.mov/wp-content/uploads/2026/06/P0073_EA_DC_12s_07_4x3.mp4",
-        "poster": "https://artefakt.mov/wp-content/themes/gl/public/video-posters/P0073_EA_DC_12s_07_4x3.webp?v=1794821200"
+        url: 'https://abhishek-roshan-000.github.io/Portfolio/work-detail.html?slug=reviso',
+        label: 'Reviso',
+        title: 'Reviso',
+        type: 'App & Website',
+        client: 'Reviso',
+        date: '2026',
+        video: '/portfolio/videos/reviso.mp4',
+        image: '/portfolio/images/reviso/main.webp',
+        src: '/portfolio/videos/reviso.mp4',
+        poster: '/portfolio/images/reviso/main.webp',
       },
       {
-        "url": "https://artefakt.mov/work/nightography/",
-        "label": "Nightography",
-        "title": "Nightography",
-        "type": "Commercial",
-        "client": "Samsung",
-        "date": "2026",
-        "video": "https://artefakt.mov/wp-content/themes/gl/public/video-hd/Website-Film_Samsung_Nightography.mp4?v=1794872112",
-        "image": "https://artefakt.mov/wp-content/uploads/2026/05/Nina-Chubs_1.1.1.jpg",
-        "src": "https://artefakt.mov/wp-content/themes/gl/public/video-hd/Website-Film_Samsung_Nightography.mp4?v=1794872112",
-        "poster": "https://artefakt.mov/wp-content/themes/gl/public/video-posters/Website-Film_Samsung_Nightography.webp?v=1794821202"
+        url: 'https://abhishek-roshan-000.github.io/Portfolio/work-detail.html?slug=monkey-mind',
+        label: 'Monkey Mind',
+        title: 'Monkey Mind',
+        type: 'Website Development',
+        client: 'Monkey Mind',
+        date: '2026',
+        video: '/portfolio/videos/monkey-mind.mp4',
+        image: '/portfolio/images/monkey-mind/main.webp',
+        src: '/portfolio/videos/monkey-mind.mp4',
+        poster: '/portfolio/images/monkey-mind/main.webp',
       },
       {
-        "url": "https://artefakt.mov/work/comdirect/",
-        "label": "Finanzen Selbstbestimmt",
-        "title": "Finanzen Selbstbestimmt",
-        "type": "Commercial",
-        "client": "Comdirect",
-        "date": "2026",
-        "video": "https://artefakt.mov/wp-content/uploads/2026/09/Website-Film_P0109_Comdirect_8s_02.mp4",
-        "image": "https://artefakt.mov/wp-content/uploads/2026/09/Website-Still_P0109_Comdirect_04.jpg",
-        "src": "https://artefakt.mov/wp-content/uploads/2026/09/Website-Film_P0109_Comdirect_8s_02.mp4",
-        "poster": "https://artefakt.mov/wp-content/themes/gl/public/video-posters/Website-Film_P0109_Comdirect_8s_02.webp?v=1794821202"
+        url: 'https://abhishek-roshan-000.github.io/Portfolio/work-detail.html?slug=pawshome',
+        label: 'PawsHome',
+        title: 'PawsHome',
+        type: 'Website Design',
+        client: 'PawsHome',
+        date: '2026',
+        video: '/portfolio/videos/pawshome.mp4',
+        image: '/portfolio/images/pawshome/main.webp',
+        src: '/portfolio/videos/pawshome.mp4',
+        poster: '/portfolio/images/pawshome/main.webp',
       },
       {
-        "url": "https://artefakt.mov/work/kasy/",
-        "label": "Käsy",
-        "title": "Käsy",
-        "type": "Commercial",
-        "client": "McDonalds",
-        "date": "2025",
-        "video": "https://artefakt.mov/wp-content/uploads/2026/02/Website-Film_P0066_McDonalds-1_compressed.mp4",
-        "image": "https://artefakt.mov/wp-content/uploads/2026/02/Bildschirmfoto-2026-02-17-um-11.57.18.jpg",
-        "src": "https://artefakt.mov/wp-content/uploads/2026/02/Website-Film_P0066_McDonalds-1_compressed.mp4",
-        "poster": "https://artefakt.mov/wp-content/themes/gl/public/video-posters/Website-Film_P0066_McDonalds-1_compressed.webp?v=1794821202"
+        url: 'https://abhishek-roshan-000.github.io/Portfolio/work-detail.html?slug=ina',
+        label: 'inA',
+        title: 'inA',
+        type: 'Website Development',
+        client: 'inA',
+        date: '2026',
+        video: '/portfolio/videos/ina.mp4',
+        image: '/portfolio/images/ina/main.webp',
+        src: '/portfolio/videos/ina.mp4',
+        poster: '/portfolio/images/ina/main.webp',
       },
-      {
-        "url": "https://artefakt.mov/work/wenn-das-liebe-ist/",
-        "label": "Wenn das Liebe ist",
-        "title": "Wenn das Liebe ist",
-        "type": "Music video",
-        "client": "Nina Chuba",
-        "date": "2025",
-        "video": "https://artefakt.mov/wp-content/uploads/2026/01/Website-Film_P0011_NinaChuba_16s_01_compressed-1.mp4",
-        "image": "https://artefakt.mov/wp-content/uploads/2026/01/image-5.jpg",
-        "src": "https://artefakt.mov/wp-content/uploads/2026/01/Website-Film_P0011_NinaChuba_16s_01_compressed-1.mp4",
-        "poster": "https://artefakt.mov/wp-content/themes/gl/public/video-posters/Website-Film_P0011_NinaChuba_16s_01_compressed-1.webp?v=1794821201"
-      }
     ],
-    "gridWorks": [
-      {
-        "slug": "future-stars",
-        "loop": "https://artefakt.mov/wp-content/uploads/2026/06/P0073_EA_DC_12s_07_4x3.mp4",
-        "image": "https://artefakt.mov/wp-content/uploads/2026/06/Still-2026-06-12-133736_1.1.1.jpg"
-      },
-      {
-        "slug": "comdirect",
-        "loop": "https://artefakt.mov/wp-content/uploads/2026/09/Website-Film_P0109_Comdirect_8s_02.mp4",
-        "image": "https://artefakt.mov/wp-content/uploads/2026/09/Website-Still_P0109_Comdirect_04.jpg"
-      },
-      {
-        "slug": "nightography",
-        "loop": "https://artefakt.mov/wp-content/uploads/2026/05/Website-Film_Samsung_Nightography.mp4",
-        "image": "https://artefakt.mov/wp-content/uploads/2026/05/Nina-Chubs_1.1.1.jpg"
-      },
-      {
-        "slug": "kasy",
-        "loop": "https://artefakt.mov/wp-content/uploads/2026/02/Website-Film_P0066_McDonalds-1_compressed.mp4",
-        "image": "https://artefakt.mov/wp-content/uploads/2026/02/Bildschirmfoto-2026-02-17-um-11.57.18.jpg"
-      },
-      {
-        "slug": "trailer",
-        "loop": "https://artefakt.mov/wp-content/uploads/2026/01/Website-Film_15s_Generali-1.mp4",
-        "image": "https://artefakt.mov/wp-content/uploads/2026/01/image-13.jpg"
-      },
-      {
-        "slug": "wenn-das-liebe-ist",
-        "loop": "https://artefakt.mov/wp-content/uploads/2026/01/Website-Film_P0011_NinaChuba_16s_01_compressed-1.mp4",
-        "image": "https://artefakt.mov/wp-content/uploads/2026/01/image-5.jpg"
-      },
-      {
-        "slug": "marder",
-        "loop": "https://artefakt.mov/wp-content/uploads/2026/01/Website-Film_P0023_EUROPA_Film-2_KFZ_12s_01.mp4",
-        "image": "https://artefakt.mov/wp-content/uploads/2026/01/image-12.jpg"
-      },
-      {
-        "slug": "artelab-vol-3-mirage",
-        "loop": "https://artefakt.mov/wp-content/uploads/2026/01/Website-Film_P0067_arteLAB_Fashion.mp4",
-        "image": "https://artefakt.mov/wp-content/uploads/2026/01/image-1.jpg"
-      },
-      {
-        "slug": "huf-x-bonkers",
-        "loop": "https://artefakt.mov/wp-content/uploads/2026/01/Website-Film_P0044_HUFxBONKERS_12s_01_2.mp4",
-        "image": "https://artefakt.mov/wp-content/uploads/2026/01/image-7.jpg"
-      },
-      {
-        "slug": "nachtschicht",
-        "loop": "https://artefakt.mov/wp-content/uploads/2025/11/Website-Film_P0001_Nachtschicht_17s_01.mp4",
-        "image": "https://artefakt.mov/wp-content/uploads/2025/11/2.jpg"
-      },
-      {
-        "slug": "marc-michaelis",
-        "loop": "https://artefakt.mov/wp-content/uploads/2026/03/Website-Film_P0035_Generali_Marc_10s_01.mp4",
-        "image": "https://artefakt.mov/wp-content/uploads/2026/03/1.1.1_1.1.1.jpeg"
-      },
-      {
-        "slug": "artelab-vol-2-overtime",
-        "loop": "https://artefakt.mov/wp-content/uploads/2026/01/Website-Film_P0000_ARTELAB-002_13s_02.mp4",
-        "image": "https://artefakt.mov/wp-content/uploads/2026/01/image-11.jpg"
-      },
-      {
-        "slug": "anna-maria-rieder",
-        "loop": "https://artefakt.mov/wp-content/uploads/2026/01/Website-Film_P0035_Generali_Anna_12s_01.mp4",
-        "image": "https://artefakt.mov/wp-content/uploads/2026/01/image-6.jpg"
-      },
-      {
-        "slug": "magier",
-        "loop": "https://artefakt.mov/wp-content/uploads/2026/01/Website-Film_P0023_EUROPA_Magier_10s.mp4",
-        "image": "https://artefakt.mov/wp-content/uploads/2026/01/image-14.jpg"
-      },
-      {
-        "slug": "cheyenne-jessica",
-        "loop": "https://artefakt.mov/wp-content/uploads/2026/01/P0035_Generali_Rodeln_Online_05_compressed.mp4",
-        "image": "https://artefakt.mov/wp-content/uploads/2026/01/image-8.jpg"
-      },
-      {
-        "slug": "artelab-vol-1-vivid",
-        "loop": "https://artefakt.mov/wp-content/uploads/2025/11/Website-Film_P0000_ARTELAB_16s.mp4",
-        "image": "https://artefakt.mov/wp-content/uploads/2025/11/0.jpg"
-      },
-      {
-        "slug": "tatjana-paller",
-        "loop": "https://artefakt.mov/wp-content/uploads/2026/01/P0035_Generali_Tatjana_08_Online_20251113_compressed.mp4",
-        "image": "https://artefakt.mov/wp-content/uploads/2026/01/image-10.jpg"
-      },
-      {
-        "slug": "raiffeisen",
-        "loop": "https://artefakt.mov/wp-content/uploads/2026/03/Website-Film_P0046_Raiffeisen_10s_01.mp4",
-        "image": "https://artefakt.mov/wp-content/uploads/2026/03/Still-2026-03-04-203654_1.1.3.jpeg"
-      },
-      {
-        "slug": "nothing-added",
-        "loop": "https://artefakt.mov/wp-content/uploads/2026/01/Website-Film_P00007_Lea_8s_01.mp4",
-        "image": "https://artefakt.mov/wp-content/uploads/2026/01/image-2.jpg"
-      }
-    ]
+    gridWorks: [
+      ...['reviso', 'monkey-mind', 'pawshome', 'ina'].flatMap(slug =>
+        [0, 1, 2, 3, 4].map(i => ({
+          slug: i === 0 ? slug : `${slug}-${i}`,
+          loop: `/portfolio/videos/${slug}.mp4`,
+          image: `/portfolio/images/${slug}/${i === 0 ? 'main' : i}.webp`,
+        })),
+      ),
+    ].slice(0, 19),
   },
-  "identity": {
-    "index": "02",
-    "left": "Our identity",
-    "right": "Camera or Code?",
-    "titleLines": [
-      [
-        "A",
-        "hybrid"
-      ],
-      [
-        "film"
-      ],
-      [
-        "production"
-      ]
+  identity: {
+    index: '02',
+    left: 'My identity',
+    right: 'Clean code, fast sites',
+    titleLines: [
+      ['A', 'fast'],
+      ['web'],
+      ['developer'],
     ],
-    "tag": "Visual Engineering",
-    "base": "https://artefakt.mov/wp-content/themes/gl/public/identity/",
-    "v": "202611301016.1795992428",
-    "poster16x9": "https://artefakt.mov/wp-content/themes/gl/public/identity/poster-16x9.webp?v=202611301016.1795992428",
-    "poster1x1": "https://artefakt.mov/wp-content/themes/gl/public/identity/poster-1x1.webp?v=202611301016.1795992428",
-    "alt": "Behind the scenes on artefakt.mov shoots: crew, cameras, lights and sets"
+    tag: 'Code & Design',
+    base: '/portfolio/identity/',
+    v: '',
+    poster16x9: '/portfolio/identity/poster-16x9.webp',
+    poster1x1: '/portfolio/identity/poster-1x1.webp',
+    alt: 'Screenshots of websites and web apps built by Abhishek Roshan',
   },
-  "expertise": {
-    "index": "03",
-    "left": "Expertise",
-    "right": "From vision to screen",
-    "title": "WE SHOOT. WE PRODUCE. WE FINISH. COMMERCIALS MADE FROM PASSION.",
-    "services": [
+  expertise: {
+    index: '03',
+    left: 'Expertise',
+    right: 'From vision to screen',
+    title: 'I DESIGN. I BUILD. I SHIP. WEBSITES MADE FROM PASSION.',
+    services: [
       {
-        "title": "Creative Direction",
-        "index": "01",
-        "content": [
-          "Concept Development",
-          "Creative Consulting & Oversight",
-          "Talent Curation",
-          "Visual Direction"
-        ]
+        title: 'Website Development',
+        index: '01',
+        content: [
+          'Client builds & marketing sites',
+          'Web apps & dashboards',
+          'Clean, maintainable code',
+          'Launch & deployment',
+        ],
       },
       {
-        "title": "Production",
-        "index": "02",
-        "content": [
-          "International Production Network",
-          "Cross-Border Production",
-          "Scalable Production Frameworks",
-          "Risk & Legal Oversight",
-          "End-to-End Production Management"
-        ]
+        title: 'Responsive Web Design',
+        index: '02',
+        content: [
+          'Mobile-first layouts',
+          'Thoughtful visual hierarchy',
+          'Accessible interfaces',
+          'Cross-browser polish',
+        ],
       },
       {
-        "title": "Post",
-        "index": "03",
-        "content": [
-          "Editorial & Offline",
-          "Color & Online",
-          "VFX & Compositing",
-          "AI-Enhanced Post Workflows",
-          "Mastering & Delivery"
-        ]
+        title: 'CMS & Backend Setup',
+        index: '03',
+        content: [
+          'Content management systems',
+          'Firebase integration',
+          'Data & authentication flows',
+          'Scalable project structure',
+        ],
       },
       {
-        "title": "Hybrid approach",
-        "index": "04",
-        "content": [
-          "Full AI & Hybrid Production Models",
-          "Continuous AI Workflow Optimization",
-          "AI Integration Strategy",
-          "AI & Rights Advisory"
-        ]
-      }
+        title: 'Speed & SEO',
+        index: '04',
+        content: [
+          'Lean bundles & light assets',
+          'Core Web Vitals',
+          'On-page SEO basics',
+          'Performance audits',
+        ],
+      },
     ],
-    "globe": {
-      "base": "https://artefakt.mov/wp-content/themes/gl/public/expertise-globe/",
-      "v": "202611170025",
-      "works": "comdirect,future-stars,nightography,raiffeisen,marc-michaelis,kasy,trailer,nachtschicht,marder,artelab-vol-2-overtime,anna-maria-rieder,magier,artelab-vol-1-vivid,cheyenne-jessica,huf-x-bonkers,tatjana-paller,wenn-das-liebe-ist,nothing-added,artelab-vol-3-mirage",
-      "fallbackVideo": "https://artefakt.mov/wp-content/uploads/2026/02/Video_001_DV_V3_compressed.mp4",
-      "fallbackPoster": "https://artefakt.mov/wp-content/themes/gl/public/video-posters/Video_001_DV_V3_compressed.webp?v=1794821200"
-    }
+    globe: {
+      base: '/portfolio/expertise-globe/',
+      v: '',
+      works: 'reviso,monkey-mind,pawshome,ina',
+      fallbackVideo: '/portfolio/videos/reviso.mp4',
+      fallbackPoster: '/portfolio/images/reviso/main.webp',
+    },
   },
-  "footer": {
-    "company": "ARTEFAKT.MOV GMBH",
-    "addresses": [
-      "Vilbeler Landstraße 36",
-      "60386 Frankfurt",
-      "",
-      "Hamburger Platz 1",
-      "13086 Berlin"
-    ],
-    "getInTouch": "Get in touch",
-    "email": "info@artefakt.mov",
-    "legals": "https://artefakt.mov/legals/",
-    "credits": [
-      "Website by",
-      "T. Monavon",
-      "https://thomasmonavon.com/",
-      "&",
-      "G. Lallé",
-      "https://gregorylalle.com/"
-    ],
-    "backToTop": ":/ Back to top"
-  }
+  footer: {
+    company: 'ABHISHEK ROSHAN',
+    addresses: ['Web Developer', 'India', '', 'Available for', 'thoughtful projects'],
+    getInTouch: 'Get in touch',
+    email: 'abhishekroshan.dev@gmail.com',
+    legals: 'https://github.com/abhishek-roshan-000',
+    credits: ['© 2026', 'Abhishek Roshan', 'https://github.com/abhishek-roshan-000', '&', 'Built with care', 'https://abhishek-roshan-000.github.io/Portfolio/'],
+    backToTop: ':/ Back to top',
+  },
 }

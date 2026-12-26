@@ -172,7 +172,7 @@ export default function SelectedWorks() {
   const indexStr = String(infoIndex + 1).padStart(2, '0')
 
   return (
-    <c-works ref={rootRef} className="works block w-full z-1" style={{ '--height-multiplier': 5 }}>
+    <c-works id="works" ref={rootRef} className="works block w-full z-1" style={{ '--height-multiplier': WORKS.length }}>
       <div className="block w-full h-[calc(var(--height-multiplier)_*_var(--vh))] xl:h-[calc(var(--height-multiplier)_*_150vh)]">
         <div className="sticky top-0 w-full h-screen-mobile xl:h-screen uppercase pointer-events-none z-1">
           <div className="sticky top-[calc(var(--vh)_*_0.5)] -mt-[calc(var(--vh)_*_0.5)] mb-[calc(var(--vh)_*_0.5)]">
@@ -191,7 +191,7 @@ export default function SelectedWorks() {
               </c-shuffle>
               <c-shuffle className="flex gap-x-5">
                 <span>/</span>
-                <span>05</span>
+                <span>{HOME.works.total}</span>
               </c-shuffle>
             </div>
           </div>
@@ -227,8 +227,8 @@ export default function SelectedWorks() {
             data-sticky="true"
             data-name="works"
             data-mode="1"
-            data-video={asset(WORKS[0].video)}
-            data-image={asset(WORKS[0].image)}
+            data-video={asset(HOME.works.plane.video)}
+            data-image={asset(HOME.works.plane.image)}
           />
         </div>
         <div className="relative -mt-[var(--vh)] xl:opacity-0 xl:invisible">
@@ -263,10 +263,10 @@ export default function SelectedWorks() {
       </div>
       <div className="w-full pt-margin px-margin">
         <a
-          href="https://artefakt.mov/works/"
+          href={HOME.works.worksUrl}
           className="relative block w-full body-14 md:body-12 text-center py-5 bg-grey xl:hover:bg-blue z-over-scanline"
         >
-          <ShuffleChars text="See all works" />
+          <ShuffleChars text={HOME.works.seeAll} />
         </a>
       </div>
     </c-works>

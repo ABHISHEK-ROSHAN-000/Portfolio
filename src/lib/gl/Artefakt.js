@@ -139,8 +139,8 @@ export class Artefakt {
           uLightDir: { value: new Vector3(0.1, 1, 1).normalize() },
           uSize: { value: 4 },
           uMouseStrength: { value: 0.1 },
-          uFlowFieldInfluence: { value: 0.43 },
-          uFlowFieldStrength: { value: 1.09 },
+          uFlowFieldInfluence: { value: 0.35 },
+          uFlowFieldStrength: { value: 0.62 },
           uFlowFieldFrequency: { value: 0.53 },
         },
       },
@@ -274,8 +274,8 @@ export class Artefakt {
     u.uDeltaTime = new Uniform(0)
     u.uBase = new Uniform(base.texture)
     u.uBaseNormals = new Uniform(normals.texture)
-    u.uFlowFieldInfluence = new Uniform(0.43)
-    u.uFlowFieldStrength = new Uniform(1.09)
+    u.uFlowFieldInfluence = new Uniform(0.35)
+    u.uFlowFieldStrength = new Uniform(0.62)
     u.uFlowFieldFrequency = new Uniform(0.53)
     u.uVisibility = new Uniform(1)
     u.uMouse = new Uniform(new Vector3(0, 0, 0))
@@ -435,6 +435,3 @@ export class Artefakt {
     this.group.rotation.y = 0.05 * this.mouseLerp.x
   }
 }
-
-export const GLB_BASE = '/media/'
-export const DRACO_BASE = '/ref/wp-content/themes/gl/resources/js/GL/draco/'

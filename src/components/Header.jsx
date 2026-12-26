@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react'
 import { HOME } from '../data/home.js'
-import { WORDMARK_PATH } from '../data/svg.js'
 import ShuffleChars from './ShuffleChars.jsx'
 
 export default function Header() {
@@ -17,9 +16,9 @@ export default function Header() {
     <header className="header fixed top-margin left-0 w-full text-white z-header xl:mix-blend-difference">
       <div className="grid-w w-full">
         <div className="col-span-3 md:col-span-6 xl:col-span-4 flex items-center">
-          <a href="https://artefakt.mov" aria-label="Home" className="header-logo svg-wrapper flex w-150 md:w-165">
+          <a href="#hero" aria-label="Home" className="header-logo svg-wrapper flex w-150 md:w-165">
             <svg width="166" height="24" viewBox="0 0 166 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d={WORDMARK_PATH} fill="currentColor" />
+              <text x="0" y="21" fill="currentColor" fontFamily="DrukWide, sans-serif" fontWeight="700" fontSize="24" textLength="166" lengthAdjust="spacingAndGlyphs" style={{ fontVariationSettings: "'wdth' 151, 'wght' 900" }}>ABHISHEK</text>
             </svg>
           </a>
         </div>
@@ -39,26 +38,26 @@ export default function Header() {
         </div>
         <div className="col-span-3 header-pages max-xl:hidden">
           <div className="flex flex-col gap-y-5 items-start">
-            <a className="header-link link-highlight header-item" href="https://artefakt.mov/works/">
-              <ShuffleChars text="Works" />
+            <a className="header-link link-highlight header-item" href="#works">
+              <ShuffleChars text={HOME.header.pages[0]} />
             </a>
-            <a className="header-link link-highlight header-item" href="https://artefakt.mov/about/">
-              <ShuffleChars text="About" />
+            <a className="header-link link-highlight header-item" href="#identity">
+              <ShuffleChars text={HOME.header.pages[1]} />
             </a>
           </div>
         </div>
         <div className="col-span-3 flex flex-col gap-y-5 items-start max-xl:hidden">
-          <a className="link-highlight header-item" href="https://instagram.com/artefakt.mov" target="_blank" rel="noopener">
-            <ShuffleChars text="Instagram" />
+          <a className="link-highlight header-item" href={HOME.header.socials[0].href} target="_blank" rel="noopener">
+            <ShuffleChars text={HOME.header.socials[0].label} />
           </a>
-          <a className="link-highlight header-item" href="mailto:info@artefakt.mov">
-            <ShuffleChars text="info@artefakt.mov" />
+          <a className="link-highlight header-item" href={HOME.header.socials[1].href}>
+            <ShuffleChars text={HOME.header.socials[1].label} />
           </a>
         </div>
         <div className="col-span-2 flex justify-end max-xl:hidden">
           <div className="flex flex-col gap-y-5">
-            <div className="header-item">Production studio</div>
-            <div className="header-item">Frankfurt / Berlin</div>
+            <div className="header-item">{HOME.header.studio[0]}</div>
+            <div className="header-item">{HOME.header.studio[1]}</div>
           </div>
         </div>
       </div>
@@ -68,16 +67,17 @@ export default function Header() {
         }`}
       >
         <div className="flex flex-col items-start gap-y-20 absolute left-0 top-1/2 w-full heading-s px-margin -translate-y-1/2">
-          <a href="https://artefakt.mov" onClick={() => setOpen(false)}>Home</a>
-          <a href="https://artefakt.mov/works/" onClick={() => setOpen(false)}>Works</a>
-          <a href="https://artefakt.mov/about/" onClick={() => setOpen(false)}>About</a>
+          <a href="#hero" onClick={() => setOpen(false)}>Home</a>
+          <a href="#works" onClick={() => setOpen(false)}>Work</a>
+          <a href="#identity" onClick={() => setOpen(false)}>About</a>
+          <a href="#contact" onClick={() => setOpen(false)}>Contact</a>
         </div>
         <div className="absolute bottom-margin left-0 w-full flex justify-between px-margin">
           <div className="flex flex-col items-start gap-y-5">
-            <a className="link-highlight" href="https://instagram.com/artefakt.mov" target="_blank" rel="noopener">Instagram</a>
-            <a className="link-highlight" href="mailto:info@artefakt.mov">info@artefakt.mov</a>
+            <a className="link-highlight" href={HOME.header.socials[0].href} target="_blank" rel="noopener">GitHub</a>
+            <a className="link-highlight" href={HOME.header.socials[1].href}>{HOME.header.socials[1].label}</a>
           </div>
-          <a href="mailto:info@artefakt.mov" className="flex gap-x-10 items-center px-12 pt-8 pb-7 bg-white/16 backdrop-blur-[20px]">
+          <a href={HOME.header.socials[1].href} className="flex gap-x-10 items-center px-12 pt-8 pb-7 bg-white/16 backdrop-blur-[20px]">
             <div className="body-14">&gt; Contact us</div>
           </a>
         </div>

@@ -24,6 +24,7 @@ export default function Hero() {
           {splitToChars(HOME.hero.title[0])}<br />
           {splitToChars(HOME.hero.title[1])}
         </div>
+
         <h1 className="hero-content shuffle col-span-full md:col-start-5 lg:col-start-7 xl:col-start-8 md:col-end-13 max-md:mt-10">
           <p>{splitToChars(HOME.hero.content)}</p>
         </h1>
