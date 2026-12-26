@@ -1,0 +1,26 @@
+import { p as t, S as e, g as s, s as i } from "./app-Cd2tpxcC.js";
+customElements.define(
+  "c-hero",
+  class Hero extends t {
+    mount() {
+      (this.getElems(),
+        (this.shuffleTitle = new e({
+          target: this.$title,
+          options: { stagger: 0.01, square: !1 },
+        })),
+        (this.shuffleContent = new e({
+          target: this.$content,
+          options: { stagger: 0.01, square: !1 },
+        })));
+    }
+    getElems() {
+      ((this.$title = this.$(".hero-title")),
+        (this.$content = this.$(".hero-content")));
+    }
+    appear() {
+      s.timeline({ delay: i.isLoaded ? 0 : 0.4 })
+        .add(this.shuffleTitle.animate())
+        .add(this.shuffleContent.animate(), 0.05);
+    }
+  },
+);

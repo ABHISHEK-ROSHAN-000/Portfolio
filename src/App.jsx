@@ -1,0 +1,126 @@
+import React, { useEffect, useRef, useState } from 'react'
+import { HOME } from './data/home.js'
+import { asset } from './lib/asset.js'
+import { Z, gsap, ScrollTrigger, setViewportVars, initSmoothScroll } from './lib/gl/context.js'
+import { GL } from './lib/gl/GL.js'
+import Header from './components/Header.jsx'
+import Hero from './components/Hero.jsx'
+import SelectedWorks from './components/SelectedWorks.jsx'
+import Identity from './components/Identity.jsx'
+import Expertise from './components/Expertise.jsx'
+import Footer from './components/Footer.jsx'
+import './effects/gl-video-posters.js'
+
+export default function App() {
+  const [loaderHidden, setLoaderHidden] = useState(false)
+
+  useEffect(() => {
+    setViewportVars()
+    initSmoothScroll()
+    history.scrollRestoration = 'manual'
+
+    const onMouseMove = e => Z.emitter.emit('mousemove', e)
+    window.addEventListener('mousemove', onMouseMove)
+
+    let resizeTimer = 0
+    const onResize = () => {
+      clearTimeout(resizeTimer)
+      resizeTimer = setTimeout(() => {
+        setViewportVars()
+        Z.GL?.resize()
+        ScrollTrigger.refresh()
+      }, 100)
+    }
+    window.addEventListener('resize', onResize)
+    window.addEventListener('orientationchange', onResize)
+
+    let disposed = false
+    let heroTigger = null
+    const boot = async () => {
+      const gl = new GL()
+      try {
+        await gl.loadResources()
+        if (disposed) return
+      } catch (err) {
+        console.warn('[gl] resources:', err)
+      }
+      if (disposed) return
+      Z.isLoaded = true
+      window.__cloneState = { glLoaded: true, at: Date.now() }
+      if (gl.artefakt) {
+        const showHero = () => {
+          gl.artefakt.appear()
+        }
+        const hideHero = () => gl.artefakt.setVisible(false)
+        gl.artefakt.setVisible(false)
+        heroTigger = ScrollTrigger.create({
+          trigger: 'c-hero',
+          start: 'top bottom',
+          end: 'bottom top',
+          onToggle: self => (self.isActive ? showHero() : hideHero()),
+        })
+        showHero()
+      }
+      ScrollTrigger.refresh()
+    }
+    boot()
+
+    // Fade out the loader once fonts are ready (do not block on the 7 MB GLB download)
+    let loaderTimer = 0
+    const hideLoader = () => {
+      if (disposed) return
+      gsap.to('.loader', { autoAlpha: 0, duration: 0.5, onComplete: () => setLoaderHidden(true) })
+    }
+    document.fonts?.ready.then(() => {
+      loaderTimer = setTimeout(hideLoader, 800)
+    })
+    loaderTimer = setTimeout(hideLoader, 3000)
+
+    return () => {
+      disposed = true
+      clearTimeout(resizeTimer)
+      clearTimeout(loaderTimer)
+      heroTigger?.kill()
+      window.removeEventListener('mousemove', onMouseMove)
+      window.removeEventListener('resize', onResize)
+      window.removeEventListener('orientationchange', onResize)
+      Z.GL?.stop?.()
+    }
+  }, [])
+
+  return (
+    <>
+      <div
+        className="loader fixed top-0 left-0 w-screen h-screen bg-black pointer-events-none z-loader"
+        style={loaderHidden ? { visibility: 'hidden', opacity: 0 } : undefined}
+      />
+      <div className="fade fixed top-0 left-0 w-full h-screen bg-black z-transition opacity-0 invisible" />
+      <Header />
+      <c-grid className="fixed top-0 left-0 block w-full h-screen-mobile xl:h-screen pointer-events-none">
+        <div className="absolute-center w-[30vw] md:w-[20vw]">
+          {HOME.works.gridWorks.map(w => (
+            <div
+              key={w.slug}
+              className="grid-work absolute top-0 left-1/2 w-full h-0 pt-[56.25%] -translate-x-1/2 -translate-y-1/2"
+              data-slug={w.slug}
+              data-loop={asset(w.loop)}
+              data-image={asset(w.image)}
+            />
+          ))}
+        </div>
+      </c-grid>
+      <main id="main" className="main" data-taxi>
+        <div data-taxi-view>
+          <div className="home">
+            <Hero />
+            <SelectedWorks />
+            <Identity />
+            <Expertise />
+            <Footer />
+          </div>
+        </div>
+      </main>
+      <div className="scanline" />
+    </>
+  )
+}

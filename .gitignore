@@ -1,0 +1,5 @@
+node_modules/
+dist/
+comparison/
+reference/mirror-cache/
+*.log
