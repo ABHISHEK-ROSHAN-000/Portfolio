@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { HOME } from '../data/home.js'
+import { WORDMARK_PATH } from '../data/svg.js'
 import ShuffleChars from './ShuffleChars.jsx'
 
 export default function Header() {
@@ -18,7 +19,7 @@ export default function Header() {
         <div className="col-span-3 md:col-span-6 xl:col-span-4 flex items-center">
           <a href="#hero" aria-label="Home" className="header-logo svg-wrapper flex w-150 md:w-165">
             <svg width="166" height="24" viewBox="0 0 166 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <text x="0" y="21" fill="currentColor" fontFamily="DrukWide, sans-serif" fontWeight="700" fontSize="24" textLength="166" lengthAdjust="spacingAndGlyphs" style={{ fontVariationSettings: "'wdth' 151, 'wght' 900" }}>ABHISHEK</text>
+              <path d={WORDMARK_PATH} fill="currentColor" />
             </svg>
           </a>
         </div>

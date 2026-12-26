@@ -1,3 +1,5 @@
+import { WORDMARK_PATH } from '../data/svg.js';
+
 (function () {
   if (!window.customElements || customElements.get('c-ascii-logo')) return;
   var CHARS = ' .:-=+*#%@4RT3F', GLYPH = 13;
@@ -12,14 +14,13 @@
     for (var i = 0; i < CHARS.length; i++) x.fillText(CHARS[i], (i + .5) * GLYPH, GLYPH / 2);
     return c;
   }
-  // the wordmark white on transparent, 1660 x 240 like the shop
+  // the wordmark white on transparent, 1660 x 240 like the reference
   function wordmark() {
     var c = document.createElement('canvas'); c.width = 1660; c.height = 240;
     var x = c.getContext('2d');
     x.fillStyle = '#fff';
-    x.textBaseline = 'alphabetic';
-    x.font = "900 240px DrukWide, sans-serif";
-    x.fillText('ABHISHEK', 0, 210, 1660);
+    x.scale(1660 / 166, 240 / 24);
+    x.fill(new Path2D(WORDMARK_PATH));
     return c;
   }
 

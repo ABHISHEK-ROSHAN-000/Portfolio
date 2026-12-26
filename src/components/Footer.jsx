@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react'
 import { HOME } from '../data/home.js'
+import { WORDMARK_PATH } from '../data/svg.js'
 import { Z } from '../lib/gl/context.js'
 import ShuffleChars from './ShuffleChars.jsx'
 import '../effects/footer-logo.js'
@@ -23,7 +24,7 @@ export default function Footer() {
         <span className="fl-box">
           <canvas className="fl-cvs" />
           <svg className="fl-flat" viewBox="0 0 166 24" xmlns="http://www.w3.org/2000/svg">
-            <text x="0" y="21" fill="#fff" fontFamily="DrukWide, sans-serif" fontWeight="700" fontSize="24" textLength="166" lengthAdjust="spacingAndGlyphs" style={{ fontVariationSettings: "'wdth' 151, 'wght' 900" }}>ABHISHEK</text>
+            <path fill="#fff" d={WORDMARK_PATH} />
           </svg>
         </span>
       </c-ascii-logo>
