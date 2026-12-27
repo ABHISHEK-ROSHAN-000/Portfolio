@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { HOME } from '../data/home.js'
 import { asset } from '../lib/asset.js'
-import { gsap, ScrollTrigger } from '../lib/gl/context.js'
+import { Z, gsap, ScrollTrigger } from '../lib/gl/context.js'
 import { shuffleIn } from './Shuffle.jsx'
 import { splitToChars } from './SplitChars.jsx'
 
@@ -18,6 +18,20 @@ export default function SelectedWorks() {
     const root = rootRef.current
     if (!root) return
     const rows = [...root.querySelectorAll('.works-row')]
+
+    if (Z.isMobile) {
+      const suptitle = root.querySelector('c-suptitle')
+      if (!suptitle) return
+      const tl = gsap.timeline()
+      tl.add(shuffleIn(suptitle.querySelector('.suptitle-left'), { stagger: 0.012 }), 0.1)
+        .add(shuffleIn(suptitle.querySelector('.suptitle-middle'), { stagger: 0.012 }), 0)
+        .add(shuffleIn(suptitle.querySelector('.suptitle-right'), { stagger: 0.012 }), 0.1)
+      const st = ScrollTrigger.create({ trigger: suptitle, start: 'top 80%', once: true, animation: tl })
+      return () => {
+        st.kill()
+        tl.kill()
+      }
+    }
 
     const expand = row => {
       if (activeRef.current === row) return

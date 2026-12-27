@@ -210,12 +210,42 @@ c-works .works-row.a .works-row-live {
   padding-bottom: calc(var(--spacing) * 20);
 }
 @media (max-width: 767px) {
+  c-works .works-row {
+    height: auto;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: auto;
+    padding-block: calc(var(--spacing) * 16);
+  }
+  c-works .works-row > * {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    align-self: auto;
+  }
   c-works .works-row-thumb {
-    grid-column: 1 / span 2;
-    padding-block: calc(var(--spacing) * 12);
+    grid-column: 1 / -1;
+    grid-row: 1;
+    visibility: visible;
+    opacity: 1;
+    clip-path: none;
+    padding-block: 0;
+    margin-bottom: calc(var(--spacing) * 12);
+  }
+  c-works .works-row-thumb-box {
+    padding: calc(var(--spacing) * 6);
+    border-radius: calc(var(--spacing) * 6);
+  }
+  c-works .works-row-thumb img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: calc(var(--spacing) * 3);
   }
   c-works .works-row-title {
-    grid-column: 1 / span 6;
+    grid-row: 2;
+    grid-column: 1 / span 4;
+    flex-direction: row;
+    align-items: baseline;
     column-gap: calc(var(--spacing) * 5);
     font-size: var(--text-18);
   }
@@ -223,13 +253,22 @@ c-works .works-row.a .works-row-live {
     font-size: var(--text-14);
   }
   c-works .works-row-live {
+    grid-row: 2;
     grid-column: 5 / span 2;
-    justify-self: end;
+    display: flex;
+    justify-content: flex-end;
+    align-self: baseline;
+    font-size: var(--text-12);
+    margin-top: 0;
   }
-  c-works .works-row.a .works-row-year,
-  c-works .works-row.a .works-row-live {
-    display: none;
-  }
+}
+
+/* ---- About page: tighten gap before footer ---- */
+body[data-page="about"] c-team {
+  padding-bottom: calc(var(--spacing) * 40);
+}
+body[data-page="about"] footer.footer {
+  margin-top: calc(var(--spacing) * 40);
 }
 
 /* ---- home inline styles from reference (identity room, video posters, expertise globe) ---- */
