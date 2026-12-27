@@ -70,7 +70,7 @@ export default function Header() {
       </div>
       <div
         className={`header-menu fixed top-0 left-0 w-full h-screen-mobile bg-black/80 backdrop-blur-[50px] -z-1 opacity-0 invisible xl:hidden ${
-          open ? 'a !opacity-100 !visible' : ''
+          open ? 'a' : ''
         }`}
       >
         <div className="flex flex-col items-start gap-y-20 absolute left-0 top-1/2 w-full heading-s px-margin -translate-y-1/2">

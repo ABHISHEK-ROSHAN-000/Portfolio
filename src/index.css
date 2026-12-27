@@ -97,6 +97,9 @@ c-expertise-globe { display: block; }
 .kg-caption [data-cap='r']:hover { text-decoration: underline; text-underline-offset: .3em; }
 .kg-caption [data-cap] { transition: opacity .2s ease; }
 
+/* Mobile header menu (Tailwind v3 !visible / !opacity-100 are not generated in v4) */
+.header-menu.a { opacity: 1 !important; visibility: visible !important; }
+
 /* Custom-element layout hooks */
 c-title, c-identity-room, c-expertise-globe, c-ascii-logo { display: block; }
 c-ascii-logo.fl { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0 var(--spacing-margin) 6vh; pointer-events: none; }
