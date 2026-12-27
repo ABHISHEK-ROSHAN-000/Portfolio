@@ -15,7 +15,7 @@ export const ABOUT = {
   },
   services: {
     left: 'HOW I WORK',
-    index: '02',
+    index: '01',
     right: 'End to End',
     title: 'I think websites from the inside out.',
     items: [
@@ -63,7 +63,8 @@ export const ABOUT = {
   },
   team: {
     left: 'My skills',
-    index: '03',
+    index: '02',
+    right: 'Tools & stack',
     title: 'HTML, CSS, JavaScript, Vite and Firebase. The tools I use to build fast, responsive websites.',
     members: [
       { first: 'HTML', last: 'CSS', role: 'MARKUP & STYLING\nMOBILE-FIRST, ACCESSIBLE', index: '(01)', model: 'a' },
@@ -77,7 +78,7 @@ export const ABOUT = {
   },
   studios: {
     left: 'WHERE I WORK',
-    index: '04',
+    index: '03',
     right: 'India · Worldwide',
     route: { from: 'IND', to: 'WORLDWIDE', km: 'none' },
     cities: [
@@ -109,7 +110,7 @@ export const ABOUT = {
   },
   contact: {
     left: 'GET IN TOUCH',
-    index: '05',
+    index: '04',
     right: 'abhishekroshan.dev@gmail.com',
     title: [['Let’s'], ['build', 'something.']],
     email: 'abhishekroshan.dev@gmail.com',

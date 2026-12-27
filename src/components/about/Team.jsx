@@ -1,13 +1,10 @@
-import React, { useRef, useState } from 'react'
+import React, { useState } from 'react'
 import { ABOUT } from '../../data/about.js'
-import { useLogo } from '../../effects/about-logo.js'
-import Shuffle from '../Shuffle.jsx'
+import Suptitle from './Suptitle.jsx'
 
 export default function Team() {
   const T = ABOUT.team
-  const root = useRef(null)
   const [active, setActive] = useState(0)
-  useLogo(root, 'team', 'a')
 
   const onEnter = i => {
     if (i === active) return
@@ -15,26 +12,9 @@ export default function Team() {
   }
 
   return (
-    <c-team ref={root} className="relative block mt-80 md:mt-100 min-h-screen md:pt-50 pb-80 md:pb-200 z-1">
-      <c-logo data-id="team" cid="team" data-model="a" className="absolute-full block pointer-events-none" />
-      <div className="grid-w max-md:gap-y-60 mb-120 md:mb-150">
-        <div className="col-span-full md:col-span-3 flex items-start justify-between">
-          <Shuffle
-            as="div"
-            text={T.left}
-            square
-            trigger
-            className="flex items-center gap-x-10"
-          >
-            <div className="square w-6 h-6 bg-white -mt-1" />
-          </Shuffle>
-          <div className="md:hidden">{T.index}</div>
-        </div>
-        <div className="col-span-full md:col-start-7 md:col-end-13">
-          <h2 className="heading-xxs">{T.title}</h2>
-        </div>
-      </div>
-      <div className="flex flex-col gap-y-40 lg:gap-y-10">
+    <c-team className="relative block mt-80 md:mt-100 min-h-screen md:pt-50 pb-80 md:pb-200 z-1">
+      <Suptitle left={T.left} index={T.index} right={T.right} />
+      <div className="flex flex-col gap-y-40 lg:gap-y-10 mt-80 md:mt-100">
         {T.members.map((m, i) => (
           <div
             key={m.index}

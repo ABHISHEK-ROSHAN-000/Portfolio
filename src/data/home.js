@@ -166,7 +166,7 @@ export const HOME = {
     },
   },
   footer: {
-    index: '05',
+    index: '03',
     left: 'Get in touch',
     headline: "LET'S BUILD SOMETHING.",
     contactCta: ':/ Contact us',

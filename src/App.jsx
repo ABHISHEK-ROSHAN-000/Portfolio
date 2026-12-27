@@ -4,7 +4,6 @@ import { HOME } from './data/home.js'
 import { asset, basePath } from './lib/asset.js'
 import { Z, gsap, ScrollTrigger, setViewportVars, initSmoothScroll } from './lib/gl/context.js'
 import { GL } from './lib/gl/GL.js'
-import { MediaPlane } from './lib/gl/MediaPlane.js'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
 import SelectedWorks from './components/SelectedWorks.jsx'
@@ -84,10 +83,6 @@ export default function App() {
             console.warn('[gl] about models:', err)
           }
         }
-        const dom = document.querySelector('.plane[data-name="about-section-media"]')
-        if (!Z.isMobile && dom) {
-          gl.aboutSectionPlane = new MediaPlane({ dom, ascii: gl.ascii, gl })
-        }
       } else if (gl.artefakt) {
         const showHero = () => gl.artefakt.appear()
         const hideHero = () => gl.artefakt.setVisible(false)
@@ -155,14 +150,14 @@ export default function App() {
           {PAGE === 'about' ? (
             <>
               <About />
-              <Footer />
+              <Footer index={PAGE === 'about' ? '02' : '03'} />
             </>
           ) : (
             <div className="home">
               <Hero />
               <SelectedWorks />
               <Expertise />
-              <Footer />
+              <Footer index={PAGE === 'about' ? '02' : '03'} />
             </div>
           )}
         </div>

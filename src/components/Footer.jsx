@@ -8,7 +8,7 @@ import { splitToChars } from './SplitChars.jsx'
 
 const F = HOME.footer
 
-export default function Footer() {
+export default function Footer({ index = F.index }) {
   const root = useRef(null)
 
   useEffect(() => {
@@ -47,7 +47,7 @@ export default function Footer() {
           <span className="square w-6 h-6 bg-white -mt-2" />
           <span>{splitToChars(F.left)}</span>
         </div>
-        <div data-from="center" className="shuffle suptitle-middle md:absolute-center">{splitToChars(F.index)}</div>
+        <div data-from="center" className="shuffle suptitle-middle md:absolute-center">{splitToChars(index)}</div>
         <div data-from="start" data-square="true" className="shuffle suptitle-right max-md:hidden">{splitToChars(F.email.toUpperCase())}</div>
       </c-suptitle>
 

@@ -8,7 +8,7 @@ function vis(gl) {
 export function useLogo(ref, id, model) {
   useEffect(() => {
     const el = ref.current
-    if (!el || (Z.isMobile && id === 'team')) return
+    if (!el) return
     const triggers = []
     let tweens = []
     let alive = true
@@ -47,20 +47,6 @@ export function useLogo(ref, id, model) {
               gsap.set(u, { value: 0 })
               hide()
             },
-            onLeaveBack: hide,
-          }),
-        )
-      } else if (id === 'team') {
-        const contact = document.querySelector('.contact')
-        const end = () => `bottom+=${Math.min(480, contact?.offsetHeight || 480)} bottom`
-        triggers.push(
-          ScrollTrigger.create({
-            trigger: el,
-            start: 'top bottom',
-            end,
-            onEnter: () => { show(); gsap.set(u, { value: 1 }) },
-            onEnterBack: () => { show(); gsap.set(u, { value: 1 }) },
-            onLeave: hide,
             onLeaveBack: hide,
           }),
         )

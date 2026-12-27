@@ -45,6 +45,41 @@
   min-height: 100vh;
 }
 
+/* ---- About services ---- */
+c-about-services .about-services-title {
+  display: block;
+  width: 100%;
+}
+c-about-services .about-services-title.a {
+  background-color: var(--color-blue);
+  color: #fff;
+}
+@media (min-width: 768px) {
+  c-about-services .about-services-titles { grid-column: 1 / span 7; }
+  c-about-services .about-services-bullets { grid-column: 9 / span 4; }
+}
+@media (max-width: 767px) {
+  c-about-services .about-services-mobile {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--spacing) * 40);
+  }
+}
+
+/* ---- About statement ---- */
+c-about .about-statement {
+  max-width: 45%;
+  margin-inline: auto;
+  padding-block: calc(var(--spacing) * 120);
+  text-align: center;
+}
+@media (max-width: 767px) {
+  c-about .about-statement {
+    max-width: 100%;
+    padding-block: calc(var(--spacing) * 60);
+  }
+}
+
 /* ---- Footer: hands parallax + headline ---- */
 footer.footer {
   margin-top: calc(var(--spacing) * 120);
@@ -106,12 +141,6 @@ c-suptitle .square {
 }
 c-suptitle .shuffle .char:after {
   background-color: #000;
-}
-@media (min-width: 768px) {
-  .about-section-suptitle-wrap {
-    left: calc(-1 * var(--spacing-margin));
-    width: calc(100% + 2 * var(--spacing-margin));
-  }
 }
 
 /* ---- Selected works ruled list ---- */
