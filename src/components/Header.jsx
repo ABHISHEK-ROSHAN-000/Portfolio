@@ -66,9 +66,7 @@ export default function Header() {
       >
         <div className="flex flex-col items-start gap-y-20 absolute left-0 top-1/2 w-full heading-s px-margin -translate-y-1/2">
           <a href={HOME_HREF} onClick={e => { setOpen(false); fadeNavigate(e, HOME_HREF) }}>Home</a>
-          <a href={WORK_HREF} onClick={e => { setOpen(false); fadeNavigate(e, WORK_HREF) }}>Work</a>
           <a href={ABOUT_HREF} onClick={e => { setOpen(false); fadeNavigate(e, ABOUT_HREF) }}>About</a>
-          <a href={HOME.header.socials[1].href} onClick={() => setOpen(false)}>Contact</a>
         </div>
         <div className="absolute bottom-margin left-0 w-full flex justify-between px-margin">
           <div className="flex flex-col items-start gap-y-5">
