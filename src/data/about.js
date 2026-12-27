@@ -76,7 +76,7 @@ export const ABOUT = {
     ],
   },
   studios: {
-    left: 'Studios',
+    left: 'WHERE I WORK',
     index: '04',
     right: 'India · Worldwide',
     route: { from: 'IND', to: 'WORLDWIDE', km: 'none' },
