@@ -1,5 +1,4 @@
 import React, { useRef, useState } from 'react'
-import { Z } from '../../lib/gl/context.js'
 import { ABOUT } from '../../data/about.js'
 import { useLogo } from '../../effects/about-logo.js'
 import Shuffle from '../Shuffle.jsx'
@@ -13,14 +12,6 @@ export default function Team() {
   const onEnter = i => {
     if (i === active) return
     setActive(i)
-    const gl = Z.GL
-    if (!gl?.artefakt || !gl.artefakt.getModelByName(T.members[i].model)) return
-    gl.artefakt.swapObject(T.members[i].model)
-    const u = [
-      gl.artefakt.gpgpu.particlesVariable.material.uniforms.uVisibility,
-      gl.artefakt.particles.material.uniforms.uVisibility,
-    ]
-    Z.gsap.fromTo(u, { value: 0 }, { value: 1, duration: 1.2 })
   }
 
   return (

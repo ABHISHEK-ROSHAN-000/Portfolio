@@ -12,9 +12,15 @@ await p.goto('http://localhost:5173/about/', { waitUntil: 'load' })
 await p.waitForTimeout(4000)
 await p.evaluate(() => window.lenis?.scrollTo(2700, { immediate: true, force: true }))
 await p.waitForTimeout(800)
-await p.locator('c-team .team-item').first().hover()
-await p.waitForTimeout(1600)
-console.log('MODEL', await p.evaluate(() => window.GL?.artefakt?.currentObject))
+const rows = p.locator('c-team .team-item')
+for (let i = 0; i < 4; i++) {
+  await rows.nth(i).hover()
+  await p.waitForTimeout(400)
+  console.log('ROW', i, await p.evaluate(() => {
+    const a = window.GL.artefakt
+    return { model: a.currentObject, vis: a.gpgpu.particlesVariable.material.uniforms.uVisibility.value, group: a.group.visible }
+  }))
+}
 await p.screenshot({ path: 'comparison/about-portfolio/skills-hover.png' })
 console.log('ERRORS', errs.length, errs.slice(0, 5))
 await b.close()
