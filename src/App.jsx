@@ -150,14 +150,14 @@ export default function App() {
           {PAGE === 'about' ? (
             <>
               <About />
-              <Footer index={PAGE === 'about' ? '02' : '03'} />
+              <Footer />
             </>
           ) : (
             <div className="home">
               <Hero />
               <SelectedWorks />
               <Expertise />
-              <Footer index={PAGE === 'about' ? '02' : '03'} />
+              <Footer />
             </div>
           )}
         </div>
