@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 import { gsap, ScrollTrigger, Z } from '../lib/gl/context.js'
-import { teamAscii } from './about-team-ascii.js'
 
 function vis(gl) {
   return [gl.artefakt.gpgpu.particlesVariable.material.uniforms.uVisibility, gl.artefakt.particles.material.uniforms.uVisibility]
@@ -25,13 +24,9 @@ export function useLogo(ref, id, model) {
       if (!gl?.artefakt || !gl.artefakt.getModelByName(model)) return false
       const show = () => {
         gl.artefakt.swapObject(model)
-        if (id === 'team') teamAscii(true)
         gl.artefakt.setVisible(true, basePositionY())
       }
-      const hide = () => {
-        if (id === 'team') teamAscii(false)
-        gl.artefakt.setVisible(false)
-      }
+      const hide = () => gl.artefakt.setVisible(false)
       const u = vis(gl)
 
       if (id === 'aboutHero') {

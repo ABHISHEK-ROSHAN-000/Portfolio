@@ -2,14 +2,13 @@ import React, { useRef, useState } from 'react'
 import { Z } from '../../lib/gl/context.js'
 import { ABOUT } from '../../data/about.js'
 import { useLogo } from '../../effects/about-logo.js'
-import { teamAscii } from '../../effects/about-team-ascii.js'
 import Shuffle from '../Shuffle.jsx'
 
 export default function Team() {
   const T = ABOUT.team
   const root = useRef(null)
   const [active, setActive] = useState(0)
-  useLogo(root, 'team', 'portrait')
+  useLogo(root, 'team', 'a')
 
   const onEnter = i => {
     if (i === active) return
@@ -17,7 +16,6 @@ export default function Team() {
     const gl = Z.GL
     if (!gl?.artefakt || !gl.artefakt.getModelByName(T.members[i].model)) return
     gl.artefakt.swapObject(T.members[i].model)
-    teamAscii(true)
     const u = [
       gl.artefakt.gpgpu.particlesVariable.material.uniforms.uVisibility,
       gl.artefakt.particles.material.uniforms.uVisibility,
@@ -27,7 +25,7 @@ export default function Team() {
 
   return (
     <c-team ref={root} className="relative block mt-80 md:mt-100 min-h-screen md:pt-50 pb-80 md:pb-200 z-1">
-      <c-logo data-id="team" cid="team" data-model="portrait" className="absolute-full block pointer-events-none" />
+      <c-logo data-id="team" cid="team" data-model="a" className="absolute-full block pointer-events-none" />
       <div className="grid-w max-md:gap-y-60 mb-120 md:mb-150">
         <div className="col-span-full md:col-span-3 flex items-start justify-between">
           <Shuffle

@@ -66,10 +66,10 @@ export const ABOUT = {
     index: '03',
     title: 'HTML, CSS, JavaScript, Vite and Firebase. The tools I use to build fast, responsive websites.',
     members: [
-      { first: 'HTML', last: 'CSS', role: 'MARKUP & STYLING\nMOBILE-FIRST, ACCESSIBLE', index: '(01)', model: 'portrait' },
-      { first: 'JavaScript', last: 'ES6+', role: 'INTERACTIVITY\nDOM, APIs, FETCH', index: '(02)', model: 'portrait' },
-      { first: 'Vite', last: 'Tooling', role: 'BUILD & PERFORMANCE\nLEAN BUNDLES, FAST HMR', index: '(03)', model: 'portrait' },
-      { first: 'Firebase', last: 'Backend', role: 'DATA & AUTH\nCMS & REALTIME', index: '(04)', model: 'portrait' },
+      { first: 'HTML', last: 'CSS', role: 'MARKUP & STYLING\nMOBILE-FIRST, ACCESSIBLE', index: '(01)', model: 'a' },
+      { first: 'JavaScript', last: 'ES6+', role: 'INTERACTIVITY\nDOM, APIs, FETCH', index: '(02)', model: 'a' },
+      { first: 'Vite', last: 'Tooling', role: 'BUILD & PERFORMANCE\nLEAN BUNDLES, FAST HMR', index: '(03)', model: 'a' },
+      { first: 'Firebase', last: 'Backend', role: 'DATA & AUTH\nCMS & REALTIME', index: '(04)', model: 'a' },
     ],
   },
   studios: {
