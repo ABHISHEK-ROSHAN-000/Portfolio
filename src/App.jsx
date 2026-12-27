@@ -56,7 +56,7 @@ export default function App() {
       window.__cloneState = { glLoaded: true, at: Date.now(), page: PAGE }
 
       if (PAGE === 'about') {
-        if (gl.artefakt) {
+        if (gl.artefakt && !gl.artefakt.getModelByName('a')) {
           try {
             const names = ['a', 'a-low-poly']
             const loaded = await Promise.all(

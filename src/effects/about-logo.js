@@ -8,7 +8,7 @@ function vis(gl) {
 export function useLogo(ref, id, model) {
   useEffect(() => {
     const el = ref.current
-    if (!el || Z.isMobile) return
+    if (!el || (Z.isMobile && id === 'team')) return
     const triggers = []
     let tweens = []
     let alive = true

@@ -124,29 +124,49 @@ export class Artefakt {
     this.group = new Group()
     this.group.visible = false
     this.group.name = 'objectGroup'
-    this.currentObject = 'artefakt'
     this.defaultLightDir = new Vector3(0.03, 0.19, 0.21)
-    this.objects = {
-      artefakt: {
-        name: 'artefakt',
-        model: sources.logo.scene.children[0],
-        detectionModel: sources.logoLowPoly.scene.children[0],
-        config: {
-          scale: Z.isMobile ? 0.08 * Z.w.w : 0.07 * Z.w.w,
-          rotation: new Euler(0, 0, 0),
-        },
-        uniforms: {
-          uLightDir: { value: new Vector3(0.1, 1, 1).normalize() },
-          uSize: { value: 4 },
-          uMouseStrength: { value: 0.1 },
-          uFlowFieldInfluence: { value: 0.35 },
-          uFlowFieldStrength: { value: 0.62 },
-          uFlowFieldFrequency: { value: 0.53 },
-        },
-      },
-    }
+    this.objects = Z.isMobile
+      ? {
+          a: {
+            name: 'a',
+            model: sources.logo.scene.children[0],
+            detectionModel: sources.logoLowPoly.scene.children[0],
+            config: {
+              scale: 0.4 * Z.w.w,
+              rotation: new Euler(0, -0.15 * Math.PI, 0),
+            },
+            uniforms: {
+              uLightDir: { value: new Vector3(-0.36, 0.27, 0.98).normalize() },
+              uSize: { value: 4 },
+              uMouseStrength: { value: 0.04 },
+              uFlowFieldInfluence: { value: 0.43 },
+              uFlowFieldStrength: { value: 1.09 },
+              uFlowFieldFrequency: { value: 0.53 },
+            },
+          },
+        }
+      : {
+          artefakt: {
+            name: 'artefakt',
+            model: sources.logo.scene.children[0],
+            detectionModel: sources.logoLowPoly.scene.children[0],
+            config: {
+              scale: 0.07 * Z.w.w,
+              rotation: new Euler(0, 0, 0),
+            },
+            uniforms: {
+              uLightDir: { value: new Vector3(0.1, 1, 1).normalize() },
+              uSize: { value: 4 },
+              uMouseStrength: { value: 0.1 },
+              uFlowFieldInfluence: { value: 0.35 },
+              uFlowFieldStrength: { value: 0.62 },
+              uFlowFieldFrequency: { value: 0.53 },
+            },
+          },
+        }
+    this.currentObject = Z.isMobile ? 'a' : 'artefakt'
     this.faces = []
-    this.models = [this.objects.artefakt]
+    this.models = Z.isMobile ? [this.objects.a] : [this.objects.artefakt]
     this.onMouseMove = this.onMouseMove.bind(this)
     window.addEventListener('mousemove', this.onMouseMove)
     this.createAsciiTexture()
@@ -383,7 +403,7 @@ export class Artefakt {
     this.particles.points.layers.set(this.particlesLayer)
     this.mesh.layers.set(this.objectLayer)
     const scale = Z.isMobile ? 0.9 : 0.3
-    const pixelSize = (Z.w.w * scale) / (Z.isMobile ? 90 : 180)
+    const pixelSize = (Z.w.w * scale) / (Z.isMobile ? 110 : 180)
     this.composer = new EffectComposer(this.renderer)
     this.composer.setSize(Z.w.w * scale, Z.w.h * scale)
     this.composer.addPass(new RenderPass(this.scene, this.camera))
@@ -406,7 +426,7 @@ export class Artefakt {
   }
 
   resize() {
-    this.objects.artefakt.config.scale = Z.isMobile ? 0.08 * Z.w.w : 0.07 * Z.w.w
+    if (this.objects.artefakt) this.objects.artefakt.config.scale = 0.07 * Z.w.w
     if (this.objects.a) this.objects.a.config.scale = Z.isMobile ? 0.4 * Z.w.w : 0.2 * Z.w.w
     this.faces.forEach(f => { f.config.scale = Z.isMobile ? 0.2 * Z.w.w : 0.085 * Z.w.w })
     const model = this.getModelByName(this.currentObject)
@@ -416,7 +436,7 @@ export class Artefakt {
     const scale = Z.isMobile ? 0.9 : 0.3
     this.composer.setSize(Z.w.w * scale, Z.w.h * scale)
     this.shaderPass.uniforms.uResolution.value.set(Z.w.w * scale, Z.w.h * scale)
-    this.shaderPass.uniforms.uAsciiPixelSize.value = (Z.w.w * scale) / (Z.isMobile ? 100 : 145)
+    this.shaderPass.uniforms.uAsciiPixelSize.value = (Z.w.w * scale) / (Z.isMobile ? 110 : 145)
     this.particles.material.uniforms.uResolution.value.set(Z.w.w, Z.w.h)
   }
 

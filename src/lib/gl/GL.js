@@ -84,22 +84,21 @@ export class GL {
         depth: false,
       }),
     }
+    if (Z.isMobile) Z.w.pR = Math.min(Z.w.pR, 1)
     this.renderer.instance.toneMapping = 0
     this.renderer.instance.setSize(Z.w.w, Z.w.h)
     this.renderer.instance.setPixelRatio(Z.w.pR)
   }
 
   async loadResources() {
-    const [logo, logoLowPoly] = await Promise.all([
-      this.gltfLoader.loadAsync(asset('/portfolio/abhishek.glb')),
-      this.gltfLoader.loadAsync(asset('/portfolio/abhishek-low-poly.glb')),
-    ])
+    const paths = Z.isMobile
+      ? [asset('/about/models/a.glb'), asset('/about/models/a-low-poly.glb')]
+      : [asset('/portfolio/abhishek.glb'), asset('/portfolio/abhishek-low-poly.glb')]
+    const [logo, logoLowPoly] = await Promise.all(paths.map(p => this.gltfLoader.loadAsync(p)))
     this.sources = { logo, logoLowPoly }
-    if (!Z.isMobile) {
-      this.artefakt = new Artefakt(this, this.sources)
-      this.artefakt.resize()
-      this.noise = new Noise(this)
-    }
+    this.artefakt = new Artefakt(this, this.sources)
+    this.artefakt.resize()
+    if (!Z.isMobile) this.noise = new Noise(this)
     this.planesManager = new PlanesManager({ gl: this, textureCtor: Texture })
     const worksDom = document.querySelector('.plane[data-name="works"]')
     if (!Z.isMobile && worksDom) {
