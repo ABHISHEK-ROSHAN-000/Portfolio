@@ -56,7 +56,7 @@ export default function App() {
       if (PAGE === 'about') {
         if (gl.artefakt) {
           try {
-            const names = ['a', 'a-low-poly', 'face-lowpoly', 'jan', 'daniel', 'manuel', 'lukas', 'julian', 'serhii', 'aleksei', 'linyou', 'inna']
+            const names = ['a', 'a-low-poly', 'portrait', 'portrait-low']
             const loaded = await Promise.all(
               names.map(n => gl.gltfLoader.loadAsync(`/about/models/${n}.glb`)),
             )
@@ -79,24 +79,21 @@ export default function App() {
                 uFlowFieldFrequency: { value: 0.53 },
               },
             })
-            const faceNames = ['jan', 'daniel', 'manuel', 'lukas', 'julian', 'serhii', 'aleksei', 'linyou', 'inna']
-            faceNames.forEach(n => {
-              gl.artefakt.registerFace({
-                name: n,
-                model: src[n].scene.children[0],
-                detectionModel: src['face-lowpoly'].scene.children[0],
-                config: {
-                  scale: Z.isMobile ? 0.2 * Z.w.w : 0.085 * Z.w.w,
-                  rotation: new Euler(0, Z.isMobile ? 0 : -0.1 * Math.PI, 0),
-                },
-                uniforms: {
-                  uFlowFieldInfluence: { value: 0 },
-                  uFlowFieldStrength: { value: 0 },
-                  uFlowFieldFrequency: { value: 0 },
-                  uMouseStrength: { value: 0.1 },
-                  uSize: { value: 6 },
-                },
-              })
+            gl.artefakt.registerFace({
+              name: 'portrait',
+              model: src.portrait.scene.children[0],
+              detectionModel: src['portrait-low'].scene.children[0],
+              config: {
+                scale: Z.isMobile ? 0.2 * Z.w.w : 0.085 * Z.w.w,
+                rotation: new Euler(0, Z.isMobile ? 0 : -0.1 * Math.PI, 0),
+              },
+              uniforms: {
+                uFlowFieldInfluence: { value: 0 },
+                uFlowFieldStrength: { value: 0 },
+                uFlowFieldFrequency: { value: 0 },
+                uMouseStrength: { value: 0.1 },
+                uSize: { value: 6 },
+              },
             })
           } catch (err) {
             console.warn('[gl] about models:', err)

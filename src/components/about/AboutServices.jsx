@@ -146,7 +146,7 @@ export default function AboutServices() {
               <div className="media relative w-full h-full">
                 <video
                   ref={videoRef}
-                  src="/about/media/about-full-m.mp4"
+                  src={S.items[0].video}
                   type="video"
                   muted
                   loop

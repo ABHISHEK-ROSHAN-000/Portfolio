@@ -47,7 +47,9 @@ export default function AboutHero() {
         className="about-hero-title col-span-full max-md:order-first md:max-xl:absolute md:max-xl:bottom-10 md:max-xl:left-0 flex max-xl:flex-col xl:justify-end items-end font-heading max-xl:text-[12vw] md:max-xl:text-[12.3vw] max-xl:leading-[100%] max-xl:-tracking-[0.3rem] xl:col-start-5  xl:col-end-13 xl:heading-xl xl:-mb-7 pointer-events-none z-1"
       >
         {ABOUT.hero.title.map((line, i) => (
-          <span key={i}>{splitWords(line)}</span>
+          <span key={i} style={i < ABOUT.hero.title.length - 1 ? { marginRight: '0.18em' } : undefined}>
+            {splitWords(line)}
+          </span>
         ))}
       </div>
     </c-about-hero>

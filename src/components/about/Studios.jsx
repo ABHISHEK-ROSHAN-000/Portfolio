@@ -3,17 +3,7 @@ import { ABOUT } from '../../data/about.js'
 import Suptitle from './Suptitle.jsx'
 import '../../effects/studios.js'
 
-const ALT = {
-  'ffm-large.webp': 'Glass table with four wooden chairs in the sun, a drawer sideboard and a screen on the white brick wall, Frankfurt studio',
-  'ffm-a.webp': 'Red foam sculptures in front of a blue wall, Frankfurt studio',
-  'ffm-b.webp': 'Brown dog asleep on a light sofa in the Frankfurt studio',
-  'ber-large.webp': 'Lounge with a black leather sofa, steel chairs and a kitchen unit in front of exposed concrete, Berlin studio',
-  'ber-a.webp': 'Shadow of a plant in a patch of sunlight on the concrete floor, Berlin studio',
-  'ber-b.webp': 'Glass table over a cowhide next to a grey armchair, Berlin studio',
-}
-
 function Slot({ data, cls }) {
-  const file = data.src.split('/').pop()
   return (
     <div className={`st-slot ${cls}`} data-dx={data.dx} data-dy={data.dy}>
       <span className="st-marks" aria-hidden="true"><i /><i /><i /><i /></span>
@@ -21,7 +11,7 @@ function Slot({ data, cls }) {
         <span className="st-img">
           <img
             src={data.src}
-            alt={ALT[file] || ''}
+            alt={data.caption}
             style={{ objectPosition: data.pos }}
             loading="lazy"
             decoding="async"
@@ -48,9 +38,11 @@ function City({ city }) {
             </React.Fragment>
           ))}
         </div>
-        <a className="link-highlight st-maps" href={city.maps} target="_blank" rel="noopener" data-taxi-ignore>
-          ↳ Open in maps
-        </a>
+        {city.maps && (
+          <a className="link-highlight st-maps" href={city.maps} target="_blank" rel="noopener" data-taxi-ignore>
+            ↳ Open in maps
+          </a>
+        )}
       </div>
       <div className="st-info st-time">
         <div className="st-k">Local time</div>

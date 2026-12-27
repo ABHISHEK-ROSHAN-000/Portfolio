@@ -9,7 +9,7 @@ export default function Team() {
   const T = ABOUT.team
   const root = useRef(null)
   const [active, setActive] = useState(0)
-  useLogo(root, 'team', 'jan')
+  useLogo(root, 'team', 'portrait')
 
   const onEnter = i => {
     if (i === active) return
@@ -27,7 +27,7 @@ export default function Team() {
 
   return (
     <c-team ref={root} className="relative block mt-80 md:mt-100 min-h-screen md:pt-50 pb-80 md:pb-200 z-1">
-      <c-logo data-id="team" cid="team" data-model="jan" className="absolute-full block pointer-events-none" />
+      <c-logo data-id="team" cid="team" data-model="portrait" className="absolute-full block pointer-events-none" />
       <div className="grid-w max-md:gap-y-60 mb-120 md:mb-150">
         <div className="col-span-full md:col-span-3 flex items-start justify-between">
           <Shuffle

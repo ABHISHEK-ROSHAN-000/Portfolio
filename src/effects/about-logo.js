@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { gsap, ScrollTrigger, Z } from '../lib/gl/context.js'
+import { teamAscii } from './about-team-ascii.js'
 
 function vis(gl) {
   return [gl.artefakt.gpgpu.particlesVariable.material.uniforms.uVisibility, gl.artefakt.particles.material.uniforms.uVisibility]
@@ -24,9 +25,13 @@ export function useLogo(ref, id, model) {
       if (!gl?.artefakt || !gl.artefakt.getModelByName(model)) return false
       const show = () => {
         gl.artefakt.swapObject(model)
+        if (id === 'team') teamAscii(true)
         gl.artefakt.setVisible(true, basePositionY())
       }
-      const hide = () => gl.artefakt.setVisible(false)
+      const hide = () => {
+        if (id === 'team') teamAscii(false)
+        gl.artefakt.setVisible(false)
+      }
       const u = vis(gl)
 
       if (id === 'aboutHero') {
@@ -51,35 +56,19 @@ export function useLogo(ref, id, model) {
           }),
         )
       } else if (id === 'team') {
-        const tl = gsap.timeline({ defaults: { ease: 'none' }, paused: true })
-        tl.fromTo(u, { value: 0 }, { value: 1, duration: 1 })
+        const contact = document.querySelector('.contact')
+        const end = () => `bottom+=${Math.min(480, contact?.offsetHeight || 480)} bottom`
         triggers.push(
           ScrollTrigger.create({
             trigger: el,
-            start: 'top 50%',
-            end: 'top 10%',
-            scrub: true,
-            animation: tl,
-            onEnter: show,
-            onEnterBack: show,
+            start: 'top bottom',
+            end,
+            onEnter: () => { show(); gsap.set(u, { value: 1 }) },
+            onEnterBack: () => { show(); gsap.set(u, { value: 1 }) },
             onLeave: hide,
             onLeaveBack: hide,
           }),
         )
-        const contact = document.querySelector('.contact')
-        if (contact) {
-          const out = gsap.timeline({ defaults: { ease: 'none' }, paused: true })
-          out.fromTo(u, { value: 1 }, { value: 0, duration: 1 })
-          triggers.push(
-            ScrollTrigger.create({
-              trigger: el,
-              start: 'bottom bottom',
-              end: () => `bottom+=${Math.min(480, contact.offsetHeight)} bottom`,
-              scrub: true,
-              animation: out,
-            }),
-          )
-        }
       }
       ScrollTrigger.refresh()
       return true

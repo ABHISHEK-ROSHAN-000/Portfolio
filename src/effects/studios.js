@@ -83,9 +83,10 @@
       }
       if (this.route) {
         const cols = this.cols
-        const mid = ' ' + (this.dataset.km || KM) + ' KM '
+        const km = this.dataset.km
+        const mid = km === 'none' ? '' : ' ' + (km || KM) + ' KM '
         const from = this.dataset.from || 'FFM', to = this.dataset.to || 'BER'
-        const side = Math.max(2, Math.floor((cols - 6 - mid.length) / 2))
+        const side = Math.max(2, Math.floor((cols - 2 - from.length - to.length - mid.length) / 2))
         const chars = (from + ' ' + Array(side).join('·') + mid + Array(side).join('·') + ' ' + to).split('')
         if (!REDUCE) {
           const pos = (from.length + 1) + Math.floor(((now / 1000 * 0.06) % 1) * (chars.length - 8))
