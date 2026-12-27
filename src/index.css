@@ -45,6 +45,53 @@
   min-height: 100vh;
 }
 
+/* ---- Footer: hands parallax + headline ---- */
+footer.footer {
+  margin-top: calc(var(--spacing) * 120);
+}
+@media (max-width: 767px) {
+  footer.footer {
+    margin-top: calc(var(--spacing) * 80);
+  }
+}
+footer .footer-hands {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 38vw, 620px);
+  overflow: hidden;
+  pointer-events: none;
+  margin-top: calc(var(--spacing) * -20);
+}
+footer .footer-hand {
+  position: absolute;
+  bottom: 0;
+  width: clamp(340px, 60vw, 1000px);
+  will-change: transform;
+}
+footer .footer-hand img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: screen;
+}
+footer .footer-hand-left { left: -8vw; top: 1vw;}
+footer .footer-hand-right { right: -8vw; bottom: -4vw; }
+footer .footer-headline {
+  margin-top: calc(var(--spacing) * 30);
+  line-height: 100%;
+  white-space: nowrap;
+}
+@media (min-width: 768px) {
+  footer .footer-headline { font-size: 5.8vw; }
+}
+@media (max-width: 767px) {
+  footer .footer-hands { height: 280px; }
+  footer .footer-hand { width: 105vw; }
+  footer .footer-hand-left { left: -46vw; }
+  footer .footer-hand-right { right: -46vw; }
+  footer .footer-headline { font-size: 9vw; white-space: normal; }
+}
+
 /* ---- Section suptitle bars (white, inset to page margins) ---- */
 c-suptitle {
   width: auto;

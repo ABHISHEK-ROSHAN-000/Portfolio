@@ -166,6 +166,12 @@ export const HOME = {
     },
   },
   footer: {
+    index: '05',
+    left: 'Get in touch',
+    headline: "LET'S BUILD SOMETHING.",
+    contactCta: ':/ Contact us',
+    leftHand: '/portfolio/left-hand.png',
+    rightHand: '/portfolio/right-hand.png',
     company: 'ABHISHEK ROSHAN',
     addresses: ['Web Developer', 'India', '', 'Available for', 'thoughtful projects'],
     getInTouch: 'Get in touch',
