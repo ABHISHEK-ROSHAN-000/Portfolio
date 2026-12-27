@@ -69,7 +69,10 @@ export const ABOUT = {
       { first: 'HTML', last: 'CSS', role: 'MARKUP & STYLING\nMOBILE-FIRST, ACCESSIBLE', index: '(01)', model: 'a' },
       { first: 'JavaScript', last: 'ES6+', role: 'INTERACTIVITY\nDOM, APIs, FETCH', index: '(02)', model: 'a' },
       { first: 'Vite', last: 'Tooling', role: 'BUILD & PERFORMANCE\nLEAN BUNDLES, FAST HMR', index: '(03)', model: 'a' },
-      { first: 'Firebase', last: 'Backend', role: 'DATA & AUTH\nCMS & REALTIME', index: '(04)', model: 'a' },
+      { first: 'Firebase', last: 'Auth', role: 'DATA & AUTH\nFIREBASE INTEGRATION', index: '(04)', model: 'a' },
+      { first: 'Responsive', last: 'Design', role: 'MOBILE-FIRST\nCROSS-BROWSER POLISH', index: '(05)', model: 'a' },
+      { first: 'CMS &', last: 'Backend', role: 'CONTENT SYSTEMS\nSCALABLE STRUCTURE', index: '(06)', model: 'a' },
+      { first: 'Speed &', last: 'SEO', role: 'CORE WEB VITALS\nON-PAGE SEO BASICS', index: '(07)', model: 'a' },
     ],
   },
   studios: {
@@ -84,7 +87,7 @@ export const ABOUT = {
         address: ['Abhishek Roshan', 'Freelance web developer', 'India'],
         maps: 'https://www.openstreetmap.org/search?query=India',
         timeZone: 'Asia/Kolkata',
-        large: { src: '/portfolio/assets/img-DJR5Oha9.webp', pos: '50% 4%', caption: 'It’s me', dx: -4, dy: 6 },
+        large: { src: '/about/media/ffm-large.webp', pos: '50% 62%', caption: 'Meeting', dx: -4, dy: 6 },
         side: [
           { src: '/portfolio/images/reviso/main.webp', pos: '50% 50%', caption: 'Reviso', dx: 5, dy: -5 },
           { src: '/portfolio/images/monkey-mind/main.webp', pos: '50% 50%', caption: 'Monkey Mind', dx: 5, dy: 6 },
