@@ -11,7 +11,6 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js'
 import { Z, gsap, ScrollTrigger } from './context.js'
 import { Artefakt } from './Artefakt.js'
-import { Noise } from './Noise.js'
 import { MediaPlane } from './MediaPlane.js'
 import { PlanesManager } from './PlanesManager.js'
 import { asset } from '../asset.js'
@@ -98,12 +97,7 @@ export class GL {
     this.sources = { logo, logoLowPoly }
     this.artefakt = new Artefakt(this, this.sources)
     this.artefakt.resize()
-    if (!Z.isMobile) this.noise = new Noise(this)
     this.planesManager = new PlanesManager({ gl: this, textureCtor: Texture })
-    const worksDom = document.querySelector('.plane[data-name="works"]')
-    if (!Z.isMobile && worksDom) {
-      this.worksPlane = new MediaPlane({ dom: worksDom, ascii: this.ascii, gl: this })
-    }
     this.start()
   }
 
@@ -118,8 +112,6 @@ export class GL {
       this.camera.position.z = z
       this.camera.updateProjectionMatrix()
       this.planesManager?.update()
-      this.noise?.update()
-      this.worksPlane?.update()
       if (this.artefakt && this.artefakt.group.visible) {
         this.artefakt.update()
       } else if (!Z.renderToBuffer) {
@@ -142,8 +134,6 @@ export class GL {
     this.camera.position.z = h / 2 / Math.tan((45 * Math.PI) / 360)
     this.camera.updateProjectionMatrix()
     this.artefakt?.resize()
-    this.noise?.resize()
-    this.worksPlane?.resize()
     this.planesManager?.resize()
     ScrollTrigger.refresh()
   }

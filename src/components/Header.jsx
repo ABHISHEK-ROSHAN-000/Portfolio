@@ -43,29 +43,20 @@ export default function Header() {
             </span>
           </div>
         </div>
-        <div className="col-span-3 header-pages max-xl:hidden">
-          <div className="flex flex-col gap-y-5 items-start">
-            <a className="header-link link-highlight header-item" href={WORK_HREF} onClick={e => fadeNavigate(e, WORK_HREF)}>
-              <ShuffleChars text={HOME.header.pages[0]} />
-            </a>
+        <div className="col-span-4 header-pages flex max-xl:hidden" style={{ justifyContent: 'center' }}>
+          <div className="flex items-start" style={{ columnGap: 'calc(var(--spacing) * 30)' }}>
             <a className="header-link link-highlight header-item" href={ABOUT_HREF} onClick={e => fadeNavigate(e, ABOUT_HREF)}>
               <ShuffleChars text={HOME.header.pages[1]} />
             </a>
+            <a className="header-link link-highlight header-item" href={HOME.header.socials[0].href} target="_blank" rel="noopener">
+              <ShuffleChars text={HOME.header.socials[0].label} />
+            </a>
           </div>
         </div>
-        <div className="col-span-3 flex flex-col gap-y-5 items-start max-xl:hidden">
-          <a className="link-highlight header-item" href={HOME.header.socials[0].href} target="_blank" rel="noopener">
-            <ShuffleChars text={HOME.header.socials[0].label} />
-          </a>
+        <div className="col-span-4 flex justify-end max-xl:hidden">
           <a className="link-highlight header-item" href={HOME.header.socials[1].href}>
             <ShuffleChars text={HOME.header.socials[1].label} />
           </a>
-        </div>
-        <div className="col-span-2 flex justify-end max-xl:hidden">
-          <div className="flex flex-col gap-y-5">
-            <div className="header-item">{HOME.header.studio[0]}</div>
-            <div className="header-item">{HOME.header.studio[1]}</div>
-          </div>
         </div>
       </div>
       <div

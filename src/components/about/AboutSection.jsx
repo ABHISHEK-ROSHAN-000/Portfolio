@@ -8,7 +8,7 @@ export default function AboutSection() {
   return (
     <c-about className="relative grid-w gap-y-0 mt-60 mb-80 md:my-100 z-1">
       <div className="relative col-span-full">
-        <div className="md:absolute md:top-margin md:left-0 md:w-full max-md:mb-80 max-md:-mx-margin z-1">
+        <div className="about-section-suptitle-wrap md:absolute md:top-margin md:left-0 md:w-full max-md:mb-80 max-md:-mx-margin z-1">
           <Suptitle left={A.left} index={A.index} right={A.right} />
         </div>
         <c-image-trail className="relative block w-full h-0 pt-[56.25%]">

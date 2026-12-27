@@ -8,7 +8,6 @@ import { MediaPlane } from './lib/gl/MediaPlane.js'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
 import SelectedWorks from './components/SelectedWorks.jsx'
-import Identity from './components/Identity.jsx'
 import Expertise from './components/Expertise.jsx'
 import Footer from './components/Footer.jsx'
 import About from './components/about/About.jsx'
@@ -162,7 +161,6 @@ export default function App() {
             <div className="home">
               <Hero />
               <SelectedWorks />
-              <Identity />
               <Expertise />
               <Footer />
             </div>
