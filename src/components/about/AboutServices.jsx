@@ -33,9 +33,14 @@ export default function AboutServices() {
   const isSmall = Z.w.w < 768
 
   useEffect(() => {
-    subsRef.current.forEach((el, i) => {
-      if (el) gsap.set(el, { autoAlpha: i === 0 ? 1 : 0 })
-    })
+    const applyVisibility = small => {
+      subsRef.current.forEach((el, i) => {
+        if (el) gsap.set(el, { autoAlpha: small ? 1 : i === active ? 1 : 0 })
+      })
+    }
+    applyVisibility(isSmall)
+    const onResize = () => applyVisibility(Z.w.w < 768)
+    window.addEventListener('resize', onResize)
     if (!isSmall) {
       const st = Z.scrollTrigger.create({
         trigger: root.current,
@@ -44,8 +49,12 @@ export default function AboutServices() {
         onLeave: () => videoRef.current?.pause(),
         onLeaveBack: () => videoRef.current?.pause(),
       })
-      return () => st.kill()
+      return () => {
+        window.removeEventListener('resize', onResize)
+        st.kill()
+      }
     }
+    return () => window.removeEventListener('resize', onResize)
   }, [])
 
   // Desktop WebGL plane instance (created after GL boot)
@@ -86,10 +95,12 @@ export default function AboutServices() {
     if (isSmall && u) {
       u.forEach((v, j) => (j === i ? v.play().catch(() => {}) : v.pause()))
     }
-    const tl = gsap.timeline()
-    subsRef.current.forEach((el, j) => {
-      if (el) tl.set(el, { autoAlpha: j === i ? 1 : 0 }, j === i ? 0.1 : 0)
-    })
+    if (!isSmall) {
+      const tl = gsap.timeline()
+      subsRef.current.forEach((el, j) => {
+        if (el) tl.set(el, { autoAlpha: j === i ? 1 : 0 }, j === i ? 0.1 : 0)
+      })
+    }
     setActive(i)
   }
 
