@@ -175,6 +175,41 @@ export class Artefakt {
     return this.models.find(m => m.name === name)
   }
 
+  registerObject(name, config) {
+    this.objects[name] = { name, ...config }
+    this.models.push(this.objects[name])
+  }
+
+  registerFace(config) {
+    this.faces.push(config)
+    this.models.push(config)
+  }
+
+  swapObject(name) {
+    const model = this.getModelByName(name)
+    if (name === this.currentObject || !model) return
+    this.currentObject = name
+    const base = this.createBaseTextureFromGeometry(model.model.geometry)
+    const normals = this.createNormalsTextureFromGeometry(model.model.geometry)
+    this.mesh.geometry = model.detectionModel.geometry
+    this.gpgpu.particlesVariable.material.uniforms.uBase.value = base.texture
+    this.gpgpu.particlesVariable.material.uniforms.uBaseNormals.value = normals.texture
+    const target = this.gpgpu.computation.getCurrentRenderTarget(this.gpgpu.particlesVariable)
+    this.renderer.setRenderTarget(target)
+    this.renderer.clear()
+    this.renderer.copyTextureToTexture(base.texture, target.texture)
+    this.renderer.setRenderTarget(null)
+    this.particles.geometry.setDrawRange(0, base.count)
+    this.particles.material.uniforms.uNormalsTexture.value = normals.texture
+    const sc = new Vector3(model.config.scale, model.config.scale, 200)
+    this.particles.points.scale.copy(sc)
+    this.mesh.scale.copy(sc)
+    const rot = model.config.rotation || new Euler(0, 0, 0)
+    this.particles.points.rotation.copy(rot)
+    this.mesh.rotation.copy(rot)
+    this.setUniforms(model)
+  }
+
   setUniforms(model) {
     if (!model?.uniforms) return
     const u = model.uniforms
@@ -372,6 +407,8 @@ export class Artefakt {
 
   resize() {
     this.objects.artefakt.config.scale = Z.isMobile ? 0.08 * Z.w.w : 0.07 * Z.w.w
+    if (this.objects.a) this.objects.a.config.scale = Z.isMobile ? 0.4 * Z.w.w : 0.2 * Z.w.w
+    this.faces.forEach(f => { f.config.scale = Z.isMobile ? 0.2 * Z.w.w : 0.085 * Z.w.w })
     const model = this.getModelByName(this.currentObject)
     const sc = new Vector3(model.config.scale, model.config.scale, 200)
     this.particles.points.scale.copy(sc)

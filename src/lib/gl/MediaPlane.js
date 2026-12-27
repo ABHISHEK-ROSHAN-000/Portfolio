@@ -179,6 +179,22 @@ export class MediaPlane {
     return p
   }
 
+  async swapVideo(url) {
+    const key = asset(url)
+    if (!this._videoCache) this._videoCache = new Map()
+    let entry = this._videoCache.get(key)
+    if (!entry) {
+      entry = await this.loadVideo(key)
+      if (entry) this._videoCache.set(key, entry)
+    }
+    if (!entry) return null
+    this._videoCache.forEach((v, k) => { if (k !== key) v.dom?.pause() })
+    entry.dom.play().catch(() => {})
+    this.material.uniforms.uTexture.value = entry.tex
+    this.material.uniforms.uImageSize.value.set(entry.size.w, entry.size.h)
+    return entry
+  }
+
   // Resolve with the still; videos are loaded on demand via ensureVideo() to avoid
   // opening 5 large streams at once (Chrome headless serializes them).
   addTexture(media, index) {

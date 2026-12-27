@@ -8,6 +8,7 @@ import {
   WebGLRenderer,
 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js'
 import { Z, gsap, ScrollTrigger } from './context.js'
 import { Artefakt } from './Artefakt.js'
 import { Noise } from './Noise.js'
@@ -39,6 +40,10 @@ export class GL {
   createLoaders() {
     this.textureLoader = new TextureLoader()
     this.gltfLoader = new GLTFLoader()
+    const draco = new DRACOLoader()
+    draco.setDecoderPath('/about/draco/')
+    this.gltfLoader.setDRACOLoader(draco)
+    this.dracoLoader = draco
   }
 
   createAsciiTexture() {

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { HOME } from '../data/home.js'
 import { WORDMARK_PATH } from '../data/svg.js'
+import { fadeNavigate } from '../lib/nav.js'
 import ShuffleChars from './ShuffleChars.jsx'
 
 export default function Header() {
@@ -17,7 +18,7 @@ export default function Header() {
     <header className="header fixed top-margin left-0 w-full text-white z-header xl:mix-blend-difference">
       <div className="grid-w w-full">
         <div className="col-span-3 md:col-span-6 xl:col-span-4 flex items-center">
-          <a href="#hero" aria-label="Home" className="header-logo svg-wrapper flex w-150 md:w-165">
+          <a href="/" onClick={e => fadeNavigate(e, '/')} aria-label="Home" className="header-logo svg-wrapper flex w-150 md:w-165">
             <svg width="166" height="24" viewBox="0 0 166 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d={WORDMARK_PATH} fill="currentColor" />
             </svg>
@@ -39,10 +40,10 @@ export default function Header() {
         </div>
         <div className="col-span-3 header-pages max-xl:hidden">
           <div className="flex flex-col gap-y-5 items-start">
-            <a className="header-link link-highlight header-item" href="#works">
+            <a className="header-link link-highlight header-item" href="/#works" onClick={e => fadeNavigate(e, '/#works')}>
               <ShuffleChars text={HOME.header.pages[0]} />
             </a>
-            <a className="header-link link-highlight header-item" href="#identity">
+            <a className="header-link link-highlight header-item" href="/about/" onClick={e => fadeNavigate(e, '/about/')}>
               <ShuffleChars text={HOME.header.pages[1]} />
             </a>
           </div>
@@ -68,10 +69,10 @@ export default function Header() {
         }`}
       >
         <div className="flex flex-col items-start gap-y-20 absolute left-0 top-1/2 w-full heading-s px-margin -translate-y-1/2">
-          <a href="#hero" onClick={() => setOpen(false)}>Home</a>
-          <a href="#works" onClick={() => setOpen(false)}>Work</a>
-          <a href="#identity" onClick={() => setOpen(false)}>About</a>
-          <a href="#contact" onClick={() => setOpen(false)}>Contact</a>
+          <a href="/" onClick={e => { setOpen(false); fadeNavigate(e, '/') }}>Home</a>
+          <a href="/#works" onClick={e => { setOpen(false); fadeNavigate(e, '/#works') }}>Work</a>
+          <a href="/about/" onClick={e => { setOpen(false); fadeNavigate(e, '/about/') }}>About</a>
+          <a href={HOME.header.socials[1].href} onClick={() => setOpen(false)}>Contact</a>
         </div>
         <div className="absolute bottom-margin left-0 w-full flex justify-between px-margin">
           <div className="flex flex-col items-start gap-y-5">

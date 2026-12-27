@@ -57,6 +57,7 @@ export default function Shuffle({
   start = 'top 80%',
   delay = 0,
   value,
+  children,
 }) {
   const ref = useRef(null)
   const display = value !== undefined ? value : text
@@ -83,6 +84,7 @@ export default function Shuffle({
 
   return (
     <Tag ref={ref} className={className}>
+      {children}
       {[...String(display)].map((ch, i) =>
         ch === ' ' ? (
           <span key={i}>&nbsp;</span>
