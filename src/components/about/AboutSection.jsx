@@ -1,6 +1,7 @@
 import React from 'react'
 import { ABOUT } from '../../data/about.js'
 import Suptitle from './Suptitle.jsx'
+import { asset } from '../../lib/asset.js'
 
 export default function AboutSection() {
   const A = ABOUT.about
@@ -18,10 +19,10 @@ export default function AboutSection() {
                 className="plane w-full h-full"
                 data-mode="0"
                 data-name="about-section-media"
-                data-video={A.video}
+                data-video={asset(A.video)}
               />
               <video
-                src={A.video}
+                src={asset(A.video)}
                 type="video"
                 muted
                 loop

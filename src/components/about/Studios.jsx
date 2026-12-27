@@ -1,6 +1,7 @@
 import React from 'react'
 import { ABOUT } from '../../data/about.js'
 import Suptitle from './Suptitle.jsx'
+import { asset } from '../../lib/asset.js'
 import '../../effects/studios.js'
 
 function Slot({ data, cls }) {
@@ -10,7 +11,7 @@ function Slot({ data, cls }) {
       <figure className="st-frame">
         <span className="st-img">
           <img
-            src={data.src}
+            src={asset(data.src)}
             alt={data.caption}
             style={{ objectPosition: data.pos }}
             loading="lazy"

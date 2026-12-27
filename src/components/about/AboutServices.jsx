@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { gsap, Z } from '../../lib/gl/context.js'
 import { ABOUT } from '../../data/about.js'
 import Suptitle from './Suptitle.jsx'
+import { asset } from '../../lib/asset.js'
 
 const RECTS = [
   [0, 4], [1, 3], [2, 3], [2, 2], [3, 1], [3, 2], [3, 3], [3, 4], [4, 4],
@@ -146,7 +147,7 @@ export default function AboutServices() {
               <div className="media relative w-full h-full">
                 <video
                   ref={videoRef}
-                  src={S.items[0].video}
+                  src={asset(S.items[0].video)}
                   type="video"
                   muted
                   loop
@@ -163,7 +164,7 @@ export default function AboutServices() {
               className="plane absolute-full max-xl:hidden"
               data-mode="0"
               data-name="about-services-media"
-              data-video={S.items[0].video}
+              data-video={asset(S.items[0].video)}
             />
             <div className="absolute-full xl:hidden">
               {S.items.map((item, i) => (
@@ -172,12 +173,12 @@ export default function AboutServices() {
                   className={`about-services-media absolute-full opacity-0 [&.a]:opacity-100${
                     i === active ? ' a' : ''
                   }`}
-                  data-video={item.video}
+                  data-video={asset(item.video)}
                 >
                   <div className="media relative w-full h-full">
                     <video
-                      src={item.video}
-                      poster={item.poster}
+                      src={asset(item.video)}
+                      poster={asset(item.poster)}
                       type="video"
                       muted
                       loop

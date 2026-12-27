@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { resolve } from 'node:path'
 
 export default defineConfig({
+  base: '/Portfolio/',
   plugins: [react(), tailwindcss()],
   server: { port: 5173, host: '127.0.0.1' },
   build: {

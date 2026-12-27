@@ -41,7 +41,7 @@ export class GL {
     this.textureLoader = new TextureLoader()
     this.gltfLoader = new GLTFLoader()
     const draco = new DRACOLoader()
-    draco.setDecoderPath('/about/draco/')
+    draco.setDecoderPath(asset('/about/draco/'))
     this.gltfLoader.setDRACOLoader(draco)
     this.dracoLoader = draco
   }
@@ -90,8 +90,8 @@ export class GL {
 
   async loadResources() {
     const [logo, logoLowPoly] = await Promise.all([
-      this.gltfLoader.loadAsync('/portfolio/abhishek.glb'),
-      this.gltfLoader.loadAsync('/portfolio/abhishek-low-poly.glb'),
+      this.gltfLoader.loadAsync(asset('/portfolio/abhishek.glb')),
+      this.gltfLoader.loadAsync(asset('/portfolio/abhishek-low-poly.glb')),
     ])
     this.sources = { logo, logoLowPoly }
     if (!Z.isMobile) {

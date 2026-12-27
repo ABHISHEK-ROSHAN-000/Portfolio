@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Euler, Vector3 } from 'three'
 import { HOME } from './data/home.js'
-import { asset } from './lib/asset.js'
+import { asset, basePath } from './lib/asset.js'
 import { Z, gsap, ScrollTrigger, setViewportVars, initSmoothScroll } from './lib/gl/context.js'
 import { GL } from './lib/gl/GL.js'
 import { MediaPlane } from './lib/gl/MediaPlane.js'
@@ -14,7 +14,9 @@ import Footer from './components/Footer.jsx'
 import About from './components/about/About.jsx'
 import './effects/gl-video-posters.js'
 
-const PAGE = document.body.dataset.page || (location.pathname.startsWith('/about') ? 'about' : 'home')
+const PAGE =
+  document.body.dataset.page ||
+  (location.pathname === basePath + 'about/' || location.pathname.startsWith('/about') ? 'about' : 'home')
 
 export default function App() {
   const [loaderHidden, setLoaderHidden] = useState(false)
@@ -58,7 +60,7 @@ export default function App() {
           try {
             const names = ['a', 'a-low-poly']
             const loaded = await Promise.all(
-              names.map(n => gl.gltfLoader.loadAsync(`/about/models/${n}.glb`)),
+              names.map(n => gl.gltfLoader.loadAsync(asset(`/about/models/${n}.glb`))),
             )
             if (disposed) return
             const src = Object.fromEntries(names.map((n, i) => [n, loaded[i]]))
