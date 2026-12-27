@@ -14,6 +14,7 @@ import { Artefakt } from './Artefakt.js'
 import { Noise } from './Noise.js'
 import { MediaPlane } from './MediaPlane.js'
 import { PlanesManager } from './PlanesManager.js'
+import { asset } from '../asset.js'
 
 export class GL {
   constructor() {
