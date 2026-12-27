@@ -14,7 +14,7 @@ export default function AboutContact() {
       <h3 className="heading-s md:heading-m lg:heading-l xl:heading-xxl mb-margin px-margin">
         <c-title className="about-title w-full">
           <span>{C.title[0][0]}</span>{' '}
-          <span className="max-md:flex max-md:justify-between max-md:w-full">
+          <span className="max-md:flex flex-wrap max-md:justify-between max-md:w-full">
             <span>{C.title[1][0]}</span>{' '}
             <span>{C.title[1][1]}</span>
           </span>
